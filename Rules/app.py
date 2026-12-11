@@ -10,7 +10,6 @@ def load_and_calculate(csv_path):
     df = pd.read_csv(csv_path)
     df.columns = df.columns.str.strip()
 
-    # Create match_id automatically if missing in the CSV
     if 'match_id' not in df.columns:
         for alt in ['matchId', 'event_id', 'fixture_id', 'game_id']:
             if alt in df.columns:
@@ -141,7 +140,7 @@ def load_and_calculate(csv_path):
             i += k
         return m
 
-    df = df.groupby('match_id', group_keys=False).apply(assign_bonus)
+    df = pd.concat([assign_bonus(m) for _, m in df.groupby('match_id')], ignore_index=True)
     df['total_points'] = df['base_points'] + df['bonus_points']
     return df
 
@@ -156,7 +155,7 @@ with col1:
     selected_gw = st.selectbox("Select Gameweek:", sorted(df['gameweek'].dropna().unique()))
 
 gw_df = df[df['gameweek'] == selected_gw]
-matches = gw_df.groupby('match_id')['team'].unique().apply(lambda x: " vs ".join(x)).to_dict()
+matches = gw_df.groupby('match_id')['team'].apply(lambda x: " vs ".join(x.dropna().astype(str).unique())).to_dict()
 
 with col2:
     selected_match_id = st.selectbox(
