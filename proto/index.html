@@ -1,0 +1,3020 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egyptian Fantasy - Phoenix League 2026/27</title>
+    <style>
+        :root {
+            --maroon: #0E0E10;
+            --burg: #060607;
+            --crimson: #C8452B;
+            --orange: #C08A38;
+            --amber: #E0B45C;
+            --gold: #F0E0BE;
+            --sand: #F0E0BE;
+            --cream: #F5EEDD;
+            --white: #FFFFFF
+        }
+
+        body {
+            margin: 0;
+            background: #050506;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden
+        }
+
+        #epl-root {
+            --g1: #1F1A0E;
+            --bg1: #0B0B0C;
+            --bg2: #060607;
+            --text: #F5EEDD;
+            --muted: rgba(245, 238, 221, .64);
+            --card: rgba(255, 255, 255, .07);
+            --box: #0E0E10;
+            --row1: rgba(8, 8, 9, .75);
+            --row2: rgba(18, 18, 20, .8);
+            --line: rgba(224, 180, 92, .22);
+            --r: 24px;
+            position: relative;
+            width: 600px;
+            height: 1000px;
+            overflow: hidden;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Segoe UI', Tahoma, Arial, sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at 20% 0%, var(--g1) 0%, var(--bg1) 40%, var(--bg2) 100%);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .85);
+            border: 1px solid rgba(224, 180, 92, .2)
+        }
+
+        #epl-root.light {
+            --g1: #FFFFFF;
+            --bg1: #FFF6F1;
+            --bg2: #FBE4DC;
+            --text: #2A1A0C;
+            --muted: rgba(42, 26, 12, .64);
+            --card: rgba(255, 255, 255, .72);
+            --box: #FFFAF0;
+            --row1: rgba(255, 255, 255, .85);
+            --row2: rgba(240, 224, 190, .45);
+            --line: rgba(176, 120, 40, .35)
+        }
+
+        #epl-root * {
+            box-sizing: border-box
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        p,
+        small,
+        b,
+        i,
+        em,
+        label,
+        ul,
+        ol,
+        figure {
+            margin: 0;
+            padding: 0
+        }
+
+        #epl-root:before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: .9;
+            background: repeating-radial-gradient(circle at 0 100%, rgba(192, 138, 56, .07) 0 2px, transparent 2px 46px), repeating-radial-gradient(circle at 100% 100%, rgba(224, 180, 92, .05) 0 2px, transparent 2px 62px)
+        }
+
+        /* ===== faded phoenix badge, pinned to the left edge, fading out to the right ===== */
+        #bg-badge {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, .95) 0, rgba(0, 0, 0, .8) 16%, rgba(0, 0, 0, .45) 34%, rgba(0, 0, 0, .16) 48%, rgba(0, 0, 0, 0) 62%);
+            mask-image: linear-gradient(to right, rgba(0, 0, 0, .95) 0, rgba(0, 0, 0, .8) 16%, rgba(0, 0, 0, .45) 34%, rgba(0, 0, 0, .16) 48%, rgba(0, 0, 0, 0) 62%)
+        }
+
+        #bg-badge img {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 100%;
+            width: auto;
+            max-width: none;
+            opacity: .19;
+            filter: saturate(.92)
+        }
+
+        #epl-root.light #bg-badge img {
+            opacity: .15
+        }
+
+        /* ===== generated flame wisps, low along the bottom, behind everything ===== */
+        #flames {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 240px;
+            z-index: 0;
+            pointer-events: none;
+            opacity: .4
+        }
+
+        #flames svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            filter: blur(6px)
+        }
+
+        #epl-root.light #flames {
+            opacity: .28
+        }
+
+        #topbar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1280px;
+            height: 80px;
+            z-index: 40;
+            pointer-events: none;
+            direction: ltr
+        }
+
+        #logo-wrap {
+            position: absolute;
+            left: 16px;
+            top: 4px;
+            width: 72px;
+            height: 72px;
+            animation: lfloat 4.6s ease-in-out infinite
+        }
+
+        #logo-wrap:before {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(224, 180, 92, .5), rgba(224, 180, 92, 0) 68%);
+            animation: lglow 3.4s ease-in-out infinite
+        }
+
+        #app-logo {
+            position: relative;
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            border: 0;
+            border-radius: 24%;
+            background: transparent;
+            filter: drop-shadow(0 4px 7px rgba(0, 0, 0, .55))
+        }
+
+        @keyframes lfloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-2deg)
+            }
+
+            50% {
+                transform: translateY(-5px) rotate(2deg)
+            }
+        }
+
+        @keyframes lglow {
+
+            0%,
+            100% {
+                opacity: .4;
+                transform: scale(.9)
+            }
+
+            50% {
+                opacity: .95;
+                transform: scale(1.07)
+            }
+        }
+
+        .brand {
+            position: absolute;
+            left: 100px;
+            top: 7px
+        }
+
+        .brand-t {
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            line-height: 34px;
+            color: #F5EEDD;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, .5)
+        }
+
+        .brand-s {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gold);
+            margin-top: 2px
+        }
+
+        #epl-root.light .brand-t {
+            color: #0E0E10;
+            text-shadow: none
+        }
+
+        #epl-root.light .brand-s {
+            color: #A8391F
+        }
+
+        .hstats {
+            position: absolute;
+            right: 20px;
+            top: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px
+        }
+
+        .pill {
+            padding: 7px 22px;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #F0E0BE, #E0B45C 50%, #C08A38);
+            color: #0E0E10;
+            font-size: 18px;
+            font-weight: 900;
+            box-shadow: 0 6px 16px rgba(192, 138, 56, .4)
+        }
+
+        .pill2 {
+            font-size: 13px;
+            padding: 5px 18px;
+            background: rgba(240, 224, 190, .14);
+            color: #F0E0BE;
+            border: 2px solid #E0B45C;
+            box-shadow: none
+        }
+
+        #epl-root.light .pill2 {
+            background: rgba(255, 255, 255, .72);
+            color: #0E0E10;
+            border-color: #C08A38
+        }
+
+        /* ===== chip row: four FPL-style chips, team page only ===== */
+        #chips {
+            position: absolute;
+            left: 52px;
+            top: 88px;
+            width: 496px;
+            height: 74px;
+            display: flex;
+            gap: 6px;
+            z-index: 30
+        }
+
+        #chips .chip {
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 5px 8px;
+            border-radius: 12px;
+            background: rgba(10, 10, 12, .66);
+            border: 1px solid rgba(224, 180, 92, .34);
+            box-shadow: 0 3px 9px rgba(0, 0, 0, .4)
+        }
+
+        #chips .ci {
+            flex: 0 0 auto;
+            width: 24px;
+            height: 24px;
+            margin-bottom: 1px;
+            color: #E0B45C
+        }
+
+        #chips .ct {
+            min-width: 0;
+            width: 100%;
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2px;
+            line-height: 1
+        }
+
+        #chips .cn {
+            font-size: 12px;
+            text-align: center;
+            font-weight: 900;
+            letter-spacing: .2px;
+            color: #F0E0BE;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        #chips .cs {
+            font-size: 9.5px;
+            text-align: center;
+            font-weight: 700;
+            color: rgba(240, 224, 190, .6);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        #chips .cp {
+            font-family: inherit;
+            font-size: 10.5px;
+            font-weight: 900;
+            line-height: 1;
+            padding: 5px 0;
+            width: 100%;
+            border-radius: 20px;
+            border: 1px solid #E0B45C;
+            background: linear-gradient(135deg, #F0E0BE, #E0B45C 50%, #C08A38);
+            color: #0E0E10;
+            cursor: pointer
+        }
+
+        #chips .cr {
+            display: block;
+            min-width: 0
+        }
+
+        #chips .cr .cs {
+            flex: 1 1 auto;
+            min-width: 0
+        }
+
+        #chips .cr .cp {
+            width: 100%;
+            padding: 5px 0
+        }
+
+        #epl-root.light #chips .chip {
+            background: rgba(255, 255, 255, .92);
+            border-color: rgba(192, 138, 56, .45);
+            box-shadow: 0 2px 7px rgba(0, 0, 0, .1)
+        }
+
+        #epl-root.light #chips .cn {
+            color: #0E0E10
+        }
+
+        #epl-root.light #chips .cs {
+            color: #8A6A2A
+        }
+
+        #pages {
+            position: absolute;
+            inset: 0;
+            overflow: hidden
+        }
+
+        .page {
+            position: absolute;
+            inset: 0;
+            transition: transform .55s cubic-bezier(.7, 0, .2, 1);
+            overflow: hidden
+        }
+
+        .pw {
+            position: absolute;
+            inset: 0;
+            direction: ltr
+        }
+
+        .pw>svg.pitch {
+            position: absolute;
+            inset: 0;
+            width: 1280px;
+            height: 720px
+        }
+
+        .pl {
+            position: absolute;
+            width: 74px;
+            height: 62px;
+            transform: translate(-50%, -100%) scale(var(--s));
+            transform-origin: 50% 100%;
+            z-index: 5
+        }
+
+        .pl:after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -4px;
+            width: 70px;
+            height: 14px;
+            margin-left: -35px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse, rgba(0, 0, 0, .65), rgba(0, 0, 0, 0) 70%);
+            z-index: -1
+        }
+
+        .pi {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            animation: float 4s ease-in-out infinite
+        }
+
+        .in .pi {
+            animation: pop .65s cubic-bezier(.2, 1.5, .4, 1) var(--d) both, float 4s ease-in-out calc(var(--d) + .7s) infinite
+        }
+
+        @keyframes pop {
+            0% {
+                opacity: 0;
+                transform: translateY(60px) scale(.3)
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-3px)
+            }
+        }
+
+        .fig {
+            width: 74px;
+            height: 62px;
+            filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .45));
+            display: block;
+            transition: transform .18s ease, filter .18s ease
+        }
+
+        .jsy {
+            display: block
+        }
+
+        .plate {
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            margin-top: 3px;
+            transform: translateX(-50%);
+            direction: ltr;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            padding: 1px 3px 1px 8px;
+            border-radius: 12px;
+            background: rgba(8, 8, 9, .78)
+        }
+
+        .nm {
+            font-size: 13px;
+            font-weight: 800;
+            text-shadow: 0 1px 2px #000;
+            color: #fff
+        }
+
+        .bd {
+            padding: 0 8px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #F0E0BE, #E0B45C);
+            color: #0E0E10;
+            font-weight: 900;
+            font-size: 13px;
+            line-height: 17px
+        }
+
+        .cap {
+            position: absolute;
+            top: 0;
+            right: -8px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #E0B45C;
+            color: #0E0E10;
+            font-weight: 900;
+            font-size: 12px;
+            line-height: 17px;
+            border: 2px solid #0E0E10;
+            z-index: 6;
+            text-align: center
+        }
+
+        .tx {
+            position: absolute;
+            left: 50%;
+            top: -16px;
+            margin-left: -13px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #C08A38, #C8452B);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #F0E0BE;
+            z-index: 7;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, .5)
+        }
+
+        .tx svg {
+            width: 14px;
+            height: 14px
+        }
+
+        .sel .fig {
+            filter: drop-shadow(0 0 8px #E0B45C) drop-shadow(0 0 14px #C08A38)
+        }
+
+        .sel:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -8px;
+            width: 84px;
+            height: 22px;
+            margin-left: -42px;
+            border-radius: 50%;
+            border: 3px solid #E0B45C;
+            box-shadow: 0 0 14px #E0B45C;
+            animation: glow 1.2s ease-in-out infinite
+        }
+
+        @keyframes glow {
+            50% {
+                opacity: .4
+            }
+        }
+
+        .save {
+            position: absolute;
+            left: 50%;
+            margin-left: -110px;
+            bottom: 72px;
+            width: 220px;
+            height: 44px;
+            border: 0;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #F0E0BE, #E0B45C 50%, #C08A38);
+            color: #0E0E10;
+            font-size: 19px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(192, 138, 56, .5);
+            font-family: inherit;
+            z-index: 20
+        }
+
+        #nav {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 1280px;
+            height: 64px;
+            display: flex;
+            background: linear-gradient(#060607, #030303);
+            border-top: 2px solid rgba(224, 180, 92, .35);
+            z-index: 50;
+            box-shadow: 0 -6px 24px rgba(0, 0, 0, .35)
+        }
+
+        .nv {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            color: rgba(255, 255, 255, .55);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: color .3s
+        }
+
+        .nv svg {
+            width: 22px;
+            height: 22px
+        }
+
+        .nv.on {
+            color: #E0B45C
+        }
+
+        .nv.on svg {
+            filter: drop-shadow(0 0 8px rgba(224, 180, 92, .8))
+        }
+
+        #panel {
+            direction: ltr;
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 360px;
+            height: 720px;
+            background: linear-gradient(#17140F, #060607);
+            border-left: 3px solid #E0B45C;
+            transform: translateX(105%);
+            transition: transform .45s cubic-bezier(.7, 0, .2, 1);
+            z-index: 60;
+            padding: 30px 24px;
+            text-align: center;
+            box-shadow: -20px 0 50px rgba(0, 0, 0, .6);
+            color: #F5EEDD
+        }
+
+        #panel.open {
+            transform: none
+        }
+
+        .x {
+            position: absolute;
+            right: 16px;
+            top: 16px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid #E0B45C;
+            background: transparent;
+            color: #E0B45C;
+            font-size: 26px;
+            cursor: pointer;
+            font-family: inherit
+        }
+
+        #panel .jsy {
+            width: 150px;
+            height: 150px;
+            margin-top: 20px
+        }
+
+        #panel h2 {
+            font-size: 30px;
+            font-weight: 900;
+            margin-top: 6px
+        }
+
+        .meta {
+            color: #F0E0BE;
+            font-size: 16px;
+            margin: 6px 0 18px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            text-align: left
+        }
+
+        .st {
+            padding: 10px 16px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, .08)
+        }
+
+        .st b {
+            display: block;
+            font-size: 26px;
+            color: #E0B45C
+        }
+
+        .st span {
+            font-size: 14px;
+            color: rgba(255, 255, 255, .7)
+        }
+
+        .btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #F0E0BE, #E0B45C, #C08A38);
+            color: #0E0E10;
+            font-size: 20px;
+            font-weight: 900;
+            cursor: pointer;
+            font-family: inherit
+        }
+
+        .btn.dis {
+            opacity: .4;
+            pointer-events: none
+        }
+
+        .btn.alt {
+            background: transparent;
+            color: #F0E0BE;
+            border: 2px solid #E0B45C
+        }
+
+        #info {
+            direction: ltr;
+            position: absolute;
+            left: 20px;
+            bottom: 72px;
+            width: 1240px;
+            height: 80px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #241E10, #060607);
+            border: 2px solid #E0B45C;
+            display: none;
+            align-items: center;
+            padding: 0 24px;
+            gap: 20px;
+            z-index: 40;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .6)
+        }
+
+        #info.show {
+            display: flex
+        }
+
+        #info .jsy {
+            width: 58px;
+            height: 58px
+        }
+
+        #info .t {
+            flex: 1;
+            font-size: 16px;
+            color: #F0E0BE
+        }
+
+        #info .t b {
+            display: block;
+            font-size: 24px;
+            color: #F5EEDD
+        }
+
+        #info .btn {
+            width: 240px;
+            margin: 0
+        }
+
+        #sheet {
+            direction: ltr;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 1280px;
+            height: 620px;
+            border-radius: 20px 20px 0 0;
+            background: linear-gradient(#17140F, #060607);
+            border-top: 3px solid #E0B45C;
+            transform: translateY(105%);
+            transition: transform .5s cubic-bezier(.7, 0, .2, 1);
+            z-index: 70;
+            padding: 20px 30px;
+            color: #fff
+        }
+
+        #sheet.open {
+            transform: none
+        }
+
+        #sheet h2 {
+            font-size: 28px;
+            font-weight: 900
+        }
+
+        .flt {
+            display: flex;
+            gap: 10px;
+            margin: 12px 0
+        }
+
+        .chip {
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid #E0B45C;
+            color: #F0E0BE;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .chip.on {
+            background: #E0B45C;
+            color: #0E0E10
+        }
+
+        .chip.lock {
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            cursor: default
+        }
+
+        #list {
+            height: 470px;
+            overflow-y: auto
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 6px 18px;
+            margin-bottom: 8px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, .07)
+        }
+
+        .row .jsy {
+            width: 56px;
+            height: 56px
+        }
+
+        .row .n {
+            flex: 1;
+            font-size: 20px;
+            font-weight: 800
+        }
+
+        .row .n span {
+            display: block;
+            font-size: 14px;
+            color: #F0E0BE;
+            font-weight: 500
+        }
+
+        .row .v {
+            width: 110px;
+            font-size: 20px;
+            font-weight: 800;
+            color: #E0B45C;
+            text-align: center
+        }
+
+        .row .btn {
+            width: 160px;
+            margin: 0;
+            padding: 10px;
+            font-size: 16px
+        }
+
+        #modal {
+            direction: ltr;
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 80
+        }
+
+        #modal.show {
+            display: flex
+        }
+
+        .mc {
+            width: 700px;
+            padding: 30px;
+            border-radius: 20px;
+            background: linear-gradient(#241E10, #060607);
+            border: 3px solid #E0B45C;
+            text-align: center;
+            font-size: 20px;
+            color: #fff
+        }
+
+        .mc h2 {
+            font-size: 30px;
+            font-weight: 900;
+            margin-bottom: 16px
+        }
+
+        .sw {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 16px
+        }
+
+        .sw .jsy {
+            width: 90px;
+            height: 90px
+        }
+
+        .sw small {
+            display: block;
+            color: #F0E0BE;
+            font-size: 14px
+        }
+
+        .sw .ar {
+            font-size: 40px;
+            color: #E0B45C
+        }
+
+        .mc p {
+            margin: 6px 0;
+            color: #F0E0BE
+        }
+
+        .mc p b {
+            color: #fff
+        }
+
+        .bn {
+            display: flex;
+            gap: 16px
+        }
+
+        .bn .btn {
+            margin-top: 18px
+        }
+
+        #toast {
+            position: absolute;
+            left: 50%;
+            top: 92px;
+            transform: translateX(-50%) scale(.8);
+            padding: 12px 34px;
+            border-radius: 40px;
+            background: #E0B45C;
+            color: #0E0E10;
+            font-size: 20px;
+            font-weight: 900;
+            opacity: 0;
+            transition: .3s;
+            z-index: 90;
+            pointer-events: none
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1)
+        }
+
+        #epl-root.light .epl-hd {
+            color: #7A4A16
+        }
+
+        #epl-root.light .epl-gw span {
+            color: #8A5A22
+        }
+
+        #epl-root.light .epl-tname {
+            color: #8A5A22
+        }
+
+        #epl-root.light .epl-pts,
+        #epl-root.light .epl-stat b {
+            color: #8A5A22
+        }
+
+        #epl-root.light .epl-lg {
+            color: #8A5A22
+        }
+
+        #epl-root.light .epl-leg {
+            color: rgba(26, 18, 12, .72)
+        }
+
+        .pg-head {
+            position: absolute;
+            left: 24px;
+            right: 24px;
+            top: 84px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            z-index: 10
+        }
+
+        .pg-body {
+            position: absolute;
+            left: 24px;
+            right: 24px;
+            top: 142px;
+            bottom: 72px;
+            overflow-y: auto;
+            padding-bottom: 6px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--amber) transparent
+        }
+
+        .epl-tabs {
+            display: flex;
+            gap: 8px
+        }
+
+        .epl-tab {
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--text);
+            font: 700 14px 'Segoe UI', Tahoma, Arial, sans-serif;
+            padding: 9px 22px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .epl-tab.on {
+            background: linear-gradient(90deg, var(--orange), var(--amber));
+            color: #060607;
+            border-color: transparent
+        }
+
+        .epl-gw {
+            margin-inline-start: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            padding: 4px 8px
+        }
+
+        .epl-gw button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 0;
+            background: var(--amber);
+            color: #060607;
+            font: 800 16px Arial;
+            cursor: pointer
+        }
+
+        .epl-gw span {
+            min-width: 74px;
+            text-align: center;
+            font-weight: 800;
+            color: var(--sand)
+        }
+
+        .epl-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .28)
+        }
+
+        .epl-row {
+            display: grid;
+            grid-template-columns: 56px minmax(200px, 1fr) repeat(7, 54px) 60px 150px;
+            align-items: center;
+            height: 34px;
+            padding: 0 14px;
+            margin-bottom: 3px;
+            border-radius: 12px;
+            font-size: 14px;
+            border-inline-start: 4px solid transparent
+        }
+
+        .epl-row>* {
+            text-align: center
+        }
+
+        .epl-row>.epl-club {
+            text-align: start
+        }
+
+        .epl-row:nth-child(odd) {
+            background: var(--row1)
+        }
+
+        .epl-row:nth-child(even) {
+            background: var(--row2)
+        }
+
+        .epl-hd {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: var(--bg2) !important;
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 12px;
+            height: 30px
+        }
+
+        .epl-row.z-g {
+            border-inline-start-color: var(--amber);
+            background: linear-gradient(90deg, rgba(224, 180, 92, .26), var(--row1))
+        }
+
+        .epl-row.z-c {
+            border-inline-start-color: var(--orange)
+        }
+
+        .epl-row.z-r {
+            border-inline-start-color: var(--crimson);
+            background: linear-gradient(90deg, rgba(200, 69, 43, .28), var(--row1))
+        }
+
+        .epl-pos {
+            display: inline-block;
+            min-width: 26px;
+            padding: 2px 0;
+            border-radius: 8px;
+            font-size: 13px
+        }
+
+        .z-g .epl-pos {
+            background: var(--amber);
+            color: #060607
+        }
+
+        .z-c .epl-pos {
+            background: var(--orange);
+            color: #060607
+        }
+
+        .z-r .epl-pos {
+            background: var(--crimson);
+            color: #fff
+        }
+
+        .epl-pts {
+            color: var(--gold);
+            font-size: 16px
+        }
+
+        .epl-club {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700
+        }
+
+        .epl-crest {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            font-weight: 800;
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, .55);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, .6)
+        }
+
+        .epl-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 0 3px
+        }
+
+        .epl-dot.w {
+            background: #8FB544
+        }
+
+        .epl-dot.d {
+            background: var(--amber)
+        }
+
+        .epl-dot.l {
+            background: var(--crimson)
+        }
+
+        .epl-leg {
+            display: flex;
+            gap: 22px;
+            padding: 10px 6px;
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .epl-leg i {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            margin-inline-end: 6px
+        }
+
+        .epl-g2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        .epl-sco {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 8px 18px;
+            height: 76px
+        }
+
+        .epl-rk {
+            width: 26px;
+            font: 800 20px Montserrat, Arial;
+            color: var(--gold);
+            text-align: center
+        }
+
+        .epl-who {
+            flex: 1;
+            min-width: 0
+        }
+
+        .epl-who b {
+            display: block;
+            font-size: 16px
+        }
+
+        .epl-who small {
+            color: var(--muted);
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px
+        }
+
+        .epl-stat {
+            text-align: center;
+            min-width: 64px
+        }
+
+        .epl-stat b {
+            display: block;
+            font: 800 22px Montserrat, Arial;
+            color: var(--gold)
+        }
+
+        .epl-stat small {
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        .epl-fx {
+            display: grid;
+            grid-template-columns: 130px 1fr 90px 1fr 110px;
+            align-items: center;
+            height: 40px;
+            padding: 0 20px;
+            margin-bottom: 6px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 14px
+        }
+
+        .epl-fh {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: flex-end
+        }
+
+        .epl-fa {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .epl-dt {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .epl-sc {
+            text-align: center;
+            font: 800 18px Montserrat, Arial;
+            color: var(--gold)
+        }
+
+        .epl-st {
+            justify-self: end;
+            font-style: normal;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 20px
+        }
+
+        .epl-st.ft {
+            background: rgba(143, 181, 68, .22);
+            color: #A9C25B
+        }
+
+        .epl-st.up {
+            background: rgba(224, 180, 92, .2);
+            color: var(--gold)
+        }
+
+        .epl-more {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 24px;
+            align-items: start
+        }
+
+        .epl-profile {
+            padding: 26px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px
+        }
+
+        .epl-avatar {
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 52px;
+            background: radial-gradient(circle, var(--maroon), var(--burg));
+            border: 4px solid var(--amber);
+            box-shadow: 0 0 24px rgba(192, 138, 56, .55)
+        }
+
+        .epl-uname {
+            font: 800 22px Montserrat, Arial;
+            margin-top: 6px
+        }
+
+        .epl-tname {
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 10px
+        }
+
+        .epl-ver {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 12px
+        }
+
+        .epl-btn {
+            background: linear-gradient(90deg, var(--orange), var(--amber));
+            color: #060607;
+            font: 800 14px 'Segoe UI', Tahoma, Arial, sans-serif;
+            border: 0;
+            border-radius: 14px;
+            padding: 11px 24px;
+            cursor: pointer
+        }
+
+        .epl-btn.alt {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--amber)
+        }
+
+        .epl-btn.red {
+            background: var(--crimson);
+            color: #fff
+        }
+
+        .epl-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px
+        }
+
+        .epl-set {
+            height: 46px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0 20px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: .2s
+        }
+
+        .epl-set:hover {
+            border-color: var(--amber);
+            transform: translateX(4px)
+        }
+
+        .epl-set.danger {
+            color: #E2735A
+        }
+
+        .epl-ico {
+            width: 28px;
+            text-align: center;
+            font-size: 18px
+        }
+
+        .epl-lbl {
+            flex: 1
+        }
+
+        .epl-lg {
+            color: var(--gold);
+            font-size: 13px
+        }
+
+        .epl-sw {
+            display: inline-block;
+            width: 46px;
+            height: 26px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, .22);
+            position: relative;
+            transition: .25s;
+            flex: none;
+            cursor: pointer
+        }
+
+        .epl-sw:after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #fff;
+            transition: .25s
+        }
+
+        .epl-sw.on {
+            background: linear-gradient(90deg, var(--orange), var(--amber))
+        }
+
+        .epl-sw.on:after {
+            left: 23px
+        }
+
+        .epl-modal {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 80
+        }
+
+        .epl-modal.show {
+            display: flex
+        }
+
+        .epl-box {
+            width: 540px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding: 28px;
+            border-radius: var(--r);
+            background: linear-gradient(160deg, var(--box), var(--burg));
+            border: 1px solid var(--amber);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+            animation: eplpop .25s ease;
+            color: #fff
+        }
+
+        #epl-root.light .epl-box {
+            background: var(--box);
+            color: #0E0E10
+        }
+
+        @keyframes eplpop {
+            from {
+                transform: scale(.9);
+                opacity: 0
+            }
+
+            to {
+                transform: none;
+                opacity: 1
+            }
+        }
+
+        .epl-box h2 {
+            margin: 0 0 14px;
+            font: 800 22px Montserrat, Arial;
+            color: var(--amber)
+        }
+
+        .epl-box label {
+            display: block;
+            margin: 12px 0 5px;
+            font-size: 12px;
+            font-weight: 700;
+            opacity: .75
+        }
+
+        .epl-box input,
+        .epl-box textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .1);
+            color: inherit;
+            font: 600 14px 'Segoe UI', Tahoma, Arial, sans-serif
+        }
+
+        .epl-act {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px
+        }
+
+        .epl-avs {
+            display: flex;
+            gap: 10px
+        }
+
+        .epl-av {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, .1)
+        }
+
+        .epl-av.on {
+            border-color: var(--amber)
+        }
+
+        .epl-li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            margin-bottom: 6px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .08);
+            font-weight: 700;
+            font-size: 14px
+        }
+
+        .epl-li small {
+            opacity: .7
+        }
+
+        .pg-body {
+            overflow: hidden;
+            padding-bottom: 0
+        }
+
+        .epl-row {
+            height: 23px;
+            margin-bottom: 1px;
+            font-size: 12px;
+            grid-template-columns: 48px minmax(190px, 1fr) repeat(7, 50px) 56px 140px
+        }
+
+        .epl-hd {
+            height: 24px;
+            font-size: 11px
+        }
+
+        .epl-pos {
+            min-width: 22px;
+            font-size: 11px;
+            padding: 1px 0
+        }
+
+        .epl-pts {
+            font-size: 13px
+        }
+
+        .epl-crest {
+            width: 20px;
+            height: 20px;
+            font-size: 7px
+        }
+
+        .epl-dot {
+            width: 10px;
+            height: 10px;
+            margin: 0 2px
+        }
+
+        .epl-club {
+            gap: 8px
+        }
+
+        .epl-leg {
+            font-size: 11px;
+            padding: 6px 6px;
+            gap: 18px
+        }
+
+        .epl-sco {
+            height: 74px
+        }
+
+        .plate {
+            transition: transform .18s ease, background .18s ease
+        }
+
+        .pl:hover {
+            z-index: 9
+        }
+
+        .pl:hover .fig {
+            transform: translateY(-5px) scale(1.12);
+            filter: drop-shadow(0 0 10px rgba(224, 180, 92, .95)) drop-shadow(0 4px 3px rgba(0, 0, 0, .5))
+        }
+
+        .pl:hover .plate {
+            transform: translateX(-50%) scale(1.07);
+            background: rgba(8, 8, 9, .94)
+        }
+
+        .sel .fig {
+            animation: selpulse 1.15s ease-in-out infinite
+        }
+
+        @keyframes selpulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 8px #E0B45C)
+            }
+
+            50% {
+                transform: scale(1.11);
+                filter: drop-shadow(0 0 16px #C08A38) drop-shadow(0 0 26px #E0B45C)
+            }
+        }
+
+        .row {
+            transition: transform .18s ease, background .18s ease
+        }
+
+        .row:hover {
+            transform: translateX(6px);
+            background: rgba(255, 255, 255, .14)
+        }
+
+        .row .jsy {
+            transition: transform .18s ease
+        }
+
+        .row:hover .jsy {
+            transform: scale(1.12)
+        }
+
+        #epl-root.light .epl-tab.on {
+            color: #2A1A0C
+        }
+
+        #epl-root.light .epl-gw button {
+            color: #2A1A0C
+        }
+
+        #epl-root.light .epl-btn {
+            color: #2A1A0C
+        }
+
+        #epl-root.light .epl-btn.red {
+            color: #F5EEDD
+        }
+
+        #epl-root.light .epl-sw {
+            background: rgba(42, 26, 12, .2)
+        }
+
+        #epl-root.light .epl-sw.on {
+            background: linear-gradient(90deg, var(--orange), var(--amber))
+        }
+
+        #epl-root.light .epl-sw:after {
+            background: #FFFDF8
+        }
+
+        #epl-root.light .epl-st.ft {
+            background: rgba(143, 181, 68, .22);
+            color: #4E6B18
+        }
+
+        #epl-root.light .epl-box h2 {
+            color: #8A5A22
+        }
+
+        #epl-root.light .epl-dot.w {
+            background: #6E8F2E
+        }
+
+        #epl-root.light .epl-row.z-g {
+            background: linear-gradient(90deg, rgba(224, 180, 92, .34), var(--row1))
+        }
+
+        #epl-root.light .epl-row.z-r {
+            background: linear-gradient(90deg, rgba(200, 69, 43, .16), var(--row1))
+        }
+
+        #epl-root.light .epl-row.z-r .epl-pos {
+            color: #F5EEDD
+        }
+
+        #epl-root.light .epl-box input,
+        #epl-root.light .epl-box textarea {
+            background: rgba(255, 255, 255, .8);
+            border-color: rgba(176, 120, 40, .4)
+        }
+
+        #epl-root.light .epl-av {
+            background: rgba(42, 26, 12, .08)
+        }
+
+        #epl-root.light .epl-li {
+            background: rgba(42, 26, 12, .06)
+        }
+
+        #epl-root.light .epl-set.danger {
+            color: #A8391F
+        }
+
+        #epl-root.light .epl-crest {
+            border-color: rgba(42, 26, 12, .25)
+        }
+
+        .pos {
+            position: absolute;
+            left: 50%;
+            top: -9px;
+            transform: translateX(-50%);
+            height: 13px;
+            line-height: 11px;
+            padding: 0 5px;
+            border-radius: 5px;
+            background: rgba(8, 8, 9, .82);
+            border: 1px solid rgba(224, 180, 92, .6);
+            color: #F0E0BE;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .4px;
+            direction: ltr;
+            white-space: nowrap;
+            z-index: 7;
+            font-family: Montserrat, Arial, sans-serif
+        }
+
+        .pl.tr .pos {
+            top: -16px;
+            transform: none;
+            margin-left: -49px
+        }
+
+        .pl:hover .pos {
+            border-color: #F0E0BE
+        }
+
+        .pl.sel .pos {
+            border-color: #F0E0BE;
+            color: #FFF8E8
+        }
+
+        #topbar,
+        #nav {
+            width: 600px
+        }
+
+        .brand {
+            left: 98px;
+            top: 18px
+        }
+
+        .brand-t {
+            font-size: 23px;
+            line-height: 26px
+        }
+
+        .brand-s {
+            font-size: 12px
+        }
+
+        .hstats {
+            right: 12px;
+            top: 10px
+        }
+
+        .pill {
+            font-size: 15px;
+            padding: 5px 16px
+        }
+
+        .pill2 {
+            font-size: 11px;
+            padding: 3px 12px
+        }
+
+        .pw>svg.pitch {
+            width: 600px;
+            height: 1000px
+        }
+
+        .pl {
+            width: 100px;
+            height: 132px;
+            transform: translateX(-50%);
+            transform-origin: 50% 50%
+        }
+
+        .pl:after {
+            display: none
+        }
+
+        .fig {
+            width: 94px;
+            height: 90px;
+            margin: 0 auto
+        }
+
+        .pos {
+            top: -11px
+        }
+
+        .pl.tr .pos {
+            top: -11px;
+            transform: translateX(-50%);
+            margin-left: 0
+        }
+
+        .cap {
+            top: 0;
+            right: 10px
+        }
+
+        .tx {
+            left: 8px;
+            top: 2px;
+            margin: 0;
+            width: 22px;
+            height: 22px
+        }
+
+        .tx svg {
+            width: 12px;
+            height: 12px
+        }
+
+        .plate,
+        .pl:hover .plate {
+            position: absolute;
+            left: 2px;
+            top: 93px;
+            margin: 0;
+            width: 96px;
+            display: block;
+            padding: 0;
+            border-radius: 4px;
+            overflow: hidden;
+            text-align: center;
+            transform: none;
+            background: none;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, .35)
+        }
+
+        .pl:hover .plate {
+            transform: scale(1.07)
+        }
+
+        .nm {
+            height: 20px;
+            line-height: 20px;
+            font-size: 12px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 3px;
+            text-shadow: none;
+            background: #0B0B0C;
+            color: #F5E3B3
+        }
+
+        .bd {
+            border-radius: 0;
+            font-size: 12px;
+            line-height: 19px
+        }
+
+        #epl-root.light .nm {
+            background: #37003C;
+            color: #fff
+        }
+
+        #epl-root.light .bd {
+            background: linear-gradient(#A9F0C6, #7FDCA6);
+            color: #1B0A20
+        }
+
+        .sel:before {
+            bottom: -5px;
+            width: 100px;
+            height: 20px;
+            margin-left: -50px
+        }
+
+        .save {
+            bottom: 70px;
+            height: 40px;
+            font-size: 17px
+        }
+
+        #panel {
+            width: 330px;
+            height: 1000px
+        }
+
+        #info {
+            left: 12px;
+            width: 576px;
+            padding: 0 16px;
+            gap: 14px
+        }
+
+        #info .t {
+            font-size: 13px
+        }
+
+        #info .t b {
+            font-size: 19px
+        }
+
+        #info .btn {
+            width: 170px;
+            font-size: 16px
+        }
+
+        #sheet {
+            width: 600px;
+            height: 780px;
+            padding: 18px 16px
+        }
+
+        #sheet h2 {
+            font-size: 24px
+        }
+
+        .flt {
+            gap: 7px
+        }
+
+        .chip {
+            padding: 7px 12px;
+            font-size: 13px
+        }
+
+        #list {
+            height: 650px
+        }
+
+        .row {
+            gap: 12px;
+            padding: 6px 12px
+        }
+
+        .row .jsy {
+            width: 46px;
+            height: 46px
+        }
+
+        .row .n {
+            font-size: 17px
+        }
+
+        .row .n span {
+            font-size: 12px
+        }
+
+        .row .v {
+            width: 70px;
+            font-size: 16px
+        }
+
+        .row .btn {
+            width: 110px;
+            font-size: 13px
+        }
+
+        .mc {
+            width: 550px;
+            padding: 24px;
+            font-size: 17px
+        }
+
+        .mc h2 {
+            font-size: 26px
+        }
+
+        #toast {
+            white-space: nowrap
+        }
+
+        .pg-head {
+            left: 12px;
+            right: 12px;
+            gap: 8px
+        }
+
+        .pg-body {
+            left: 12px;
+            right: 12px
+        }
+
+        .epl-tabs {
+            gap: 5px
+        }
+
+        .epl-tab {
+            padding: 8px 13px;
+            font-size: 13px
+        }
+
+        .epl-gw {
+            gap: 4px;
+            padding: 3px 5px
+        }
+
+        .epl-gw button {
+            width: 27px;
+            height: 27px
+        }
+
+        .epl-gw span {
+            min-width: 52px;
+            font-size: 13px
+        }
+
+        .epl-row {
+            grid-template-columns: 34px minmax(0, 1fr) repeat(7, 32px) 36px 82px;
+            height: 33px;
+            margin-bottom: 1px;
+            padding: 0 8px
+        }
+
+        .epl-hd {
+            height: 28px
+        }
+
+        .epl-club {
+            white-space: nowrap;
+            overflow: hidden
+        }
+
+        .epl-dot {
+            width: 9px;
+            height: 9px;
+            margin: 0 2px
+        }
+
+        .epl-leg {
+            gap: 14px
+        }
+
+        .epl-g2 {
+            grid-template-columns: 1fr;
+            gap: 6px
+        }
+
+        .epl-sco {
+            height: 63px
+        }
+
+        .epl-fx {
+            grid-template-columns: 76px 1fr 50px 1fr 66px;
+            height: 64px;
+            padding: 0 10px;
+            margin-bottom: 8px;
+            font-size: 13px
+        }
+
+        .epl-fh,
+        .epl-fa {
+            gap: 6px
+        }
+
+        .epl-st {
+            padding: 4px 7px;
+            font-size: 10px
+        }
+
+        .pg-body.epl-more {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px
+        }
+
+        .epl-profile {
+            padding: 12px;
+            gap: 3px
+        }
+
+        .epl-avatar {
+            width: 68px;
+            height: 68px;
+            font-size: 34px
+        }
+
+        .epl-uname {
+            font-size: 19px;
+            margin-top: 2px
+        }
+
+        .epl-tname {
+            margin-bottom: 4px
+        }
+
+        .epl-btn {
+            padding: 9px 22px
+        }
+
+        .epl-ver {
+            margin-top: 5px
+        }
+
+        .epl-set {
+            height: 42px
+        }
+
+        .epl-box {
+            width: 540px;
+            max-height: 800px;
+            padding: 22px
+        }
+
+        /* ===== white page, palette from logo ===== */
+        #epl-root.light {
+            --g1: #FFFFFF;
+            --bg1: #FFFFFF;
+            --bg2: #F7F1E3;
+            --card: rgba(255, 255, 255, .94);
+            --row1: #FFFFFF;
+            --row2: #FAF4E6;
+            --line: rgba(192, 138, 56, .35);
+            --box: #FFFFFF
+        }
+
+        #epl-root.light #nav {
+            background: #fff;
+            border-top: 2px solid rgba(192, 138, 56, .45);
+            box-shadow: 0 -6px 20px rgba(0, 0, 0, .08)
+        }
+
+        #epl-root.light .nv {
+            color: rgba(14, 14, 16, .5)
+        }
+
+        #epl-root.light .nv.on {
+            color: #C08A38
+        }
+
+        #epl-root.light .nv.on svg {
+            filter: drop-shadow(0 0 6px rgba(224, 180, 92, .7))
+        }
+
+        #epl-root.light .epl-row.z-r {
+            background: linear-gradient(90deg, rgba(200, 69, 43, .1), var(--row1))
+        }
+
+        #epl-root.light .nm {
+            background: #0E0E10;
+            color: #F0E0BE
+        }
+
+        #epl-root.light .bd {
+            background: linear-gradient(#F0E0BE, #E0B45C);
+            color: #0E0E10
+        }
+
+        #epl-root.light .pos {
+            background: #fff;
+            color: #0E0E10;
+            border-color: #C08A38
+        }
+
+        /* ===== flat, animated player hover: no 3D flip ===== */
+        .fig,
+        .jsy {
+            transform-style: flat
+        }
+
+        .pl .fig {
+            animation: float 4.2s ease-in-out calc(var(--d, 0s) * -4) infinite
+        }
+
+        #panel .jsy,
+        #info .jsy {
+            animation: float 4s ease-in-out infinite
+        }
+
+        .pl:hover .fig {
+            animation: hoverpulse 1.5s ease-in-out infinite
+        }
+
+        .sel .fig {
+            animation: selpulse 1.15s ease-in-out infinite
+        }
+
+        @keyframes hoverpulse {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 9px rgba(224, 180, 92, .8)) drop-shadow(0 4px 4px rgba(0, 0, 0, .45))
+            }
+
+            50% {
+                filter: drop-shadow(0 0 18px rgba(224, 180, 92, 1)) drop-shadow(0 4px 5px rgba(0, 0, 0, .5))
+            }
+        }
+
+        .shine {
+            animation: shine 3.2s ease-in-out infinite
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(0) skewX(-20deg)
+            }
+
+            60%,
+            100% {
+                transform: translateX(120px) skewX(-20deg)
+            }
+        }
+
+        /* ===== bigger player cards: grow up and out from the plate ===== */
+        .pl {
+            transform: translateX(-50%) scale(var(--k, 0.86));
+            transform-origin: 50% 100%
+        }
+
+        /* ===== SAVE TEAM: compact, header right ===== */
+        .save {
+            left: auto;
+            right: 104px;
+            top: 22px;
+            bottom: auto;
+            margin-left: 0;
+            width: 104px;
+            height: 28px;
+            font-size: 11px;
+            letter-spacing: .6px;
+            z-index: 41;
+            box-shadow: 0 4px 12px rgba(192, 138, 56, .42)
+        }
+
+        /* ===== triple captain picker ===== */
+        #chips .cp.used {
+            background: rgba(255, 255, 255, .07);
+            border-color: rgba(224, 180, 92, .42);
+            color: rgba(240, 224, 190, .85);
+            box-shadow: none
+        }
+
+        #epl-root.light #chips .cp.used {
+            background: rgba(14, 14, 16, .05);
+            color: #8A6A2A
+        }
+
+        .cap.tcb {
+            right: 40px;
+            width: auto;
+            min-width: 24px;
+            padding: 0 4px;
+            border-radius: 10px;
+            font-size: 11px;
+            line-height: 16px
+        }
+
+        .pl.pick .pi {
+            cursor: pointer
+        }
+
+        .pl.pick .fig {
+            filter: drop-shadow(0 0 8px rgba(240, 224, 190, .9))
+        }
+
+        .pl.pick:hover .fig {
+            filter: drop-shadow(0 0 15px #F0E0BE)
+        }
+
+        /* ===== landing / sign in ===== */
+        #landing {
+            position: absolute;
+            inset: 0;
+            z-index: 85;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 30%, #15120C 0%, #0A0A0B 52%, #050506 100%)
+        }
+
+        #epl-root.light #landing {
+            background: radial-gradient(circle at 50% 30%, #FFFDF6 0%, #FFFFFF 55%, #FFFFFF 100%)
+        }
+
+        #lg-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #epl-root.light #lg-bg {
+            opacity: .92
+        }
+
+        #landing:after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 44%, rgba(8, 8, 9, .56) 0%, rgba(8, 8, 9, .68) 52%, rgba(5, 5, 6, .93) 100%)
+        }
+
+        #epl-root.light #landing:after {
+            background: radial-gradient(circle at 50% 44%, rgba(255, 255, 255, .74) 0%, rgba(255, 255, 255, .82) 52%, rgba(255, 255, 255, .96) 100%)
+        }
+
+        #landing.out {
+            opacity: 0;
+            transform: scale(1.03);
+            transition: opacity .5s ease, transform .5s ease;
+            pointer-events: none
+        }
+
+        #landing .lg-in {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 60px;
+            box-sizing: border-box
+        }
+
+        #lg-logo {
+            width: 124px;
+            height: 124px;
+            object-fit: contain;
+            border-radius: 26px;
+            filter: drop-shadow(0 14px 30px rgba(224, 180, 92, .45));
+            animation: lgRise 1.25s cubic-bezier(.2, .9, .22, 1) both
+        }
+
+        @keyframes lgRise {
+            0% {
+                opacity: 0;
+                transform: translateY(300px) scale(.55)
+            }
+
+            55% {
+                opacity: 1
+            }
+
+            78% {
+                transform: translateY(-10px) scale(1.05)
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        @keyframes lgFade {
+            0% {
+                opacity: 0;
+                transform: translateY(18px)
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .lg-t {
+            margin-top: 18px;
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 1.4px;
+            color: #F5EEDD;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, .6);
+            animation: lgFade .7s ease .62s both
+        }
+
+        #epl-root.light .lg-t {
+            color: #0E0E10;
+            text-shadow: none
+        }
+
+        .lg-s {
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .6px;
+            color: rgba(240, 224, 190, .62);
+            animation: lgFade .7s ease .74s both
+        }
+
+        #epl-root.light .lg-s {
+            color: #8A6A2A
+        }
+
+        .lg-form {
+            margin-top: 26px;
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            animation: lgFade .7s ease 1.02s both
+        }
+
+        .lg-f {
+            width: 100%;
+            height: 44px;
+            box-sizing: border-box;
+            padding: 0 14px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            color: #F5EEDD;
+            background: rgba(10, 10, 12, .46);
+            border: 1px solid rgba(224, 180, 92, .42);
+            outline: none;
+            direction: ltr
+        }
+
+        .lg-f::placeholder {
+            color: rgba(240, 224, 190, .62);
+            font-weight: 600
+        }
+
+        .lg-f:focus {
+            border-color: #E0B45C;
+            background: rgba(10, 10, 12, .6)
+        }
+
+        .lg-f.bad {
+            border-color: #C8452B
+        }
+
+        #epl-root.light .lg-f {
+            color: #0E0E10;
+            background: #fff;
+            border-color: rgba(192, 138, 56, .45)
+        }
+
+        #epl-root.light .lg-f::placeholder {
+            color: rgba(14, 14, 16, .4)
+        }
+
+        .lg-go {
+            margin-top: 6px;
+            width: 100%;
+            height: 46px;
+            border: 0;
+            border-radius: 40px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #0E0E10;
+            cursor: pointer;
+            background: linear-gradient(135deg, #F0E0BE, #E0B45C 50%, #C08A38);
+            box-shadow: 0 10px 24px rgba(192, 138, 56, .42)
+        }
+
+        .lg-go:active {
+            transform: scale(.985)
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id='epl-root' class='light' dir='ltr'>
+        <svg width='0' height='0' style='position:absolute'>
+            <defs>
+                <path id='jb'
+                    d='M36 29Q50 44 64 29L74 33 92 52 80 65 72 56 72 93Q50 96 28 93L28 56 20 65 8 52 26 33Z' />
+                <linearGradient id='sh' x1='0' y1='0' x2='1' y2='0'>
+                    <stop offset='0' stop-color='#000' stop-opacity='.22' />
+                    <stop offset='.32' stop-color='#fff' stop-opacity='.12' />
+                    <stop offset='.68' stop-color='#000' stop-opacity='.06' />
+                    <stop offset='1' stop-color='#000' stop-opacity='.34' />
+                </linearGradient>
+                <linearGradient id='bt' x1='0' y1='0' x2='0' y2='1'>
+                    <stop offset='.6' stop-color='#000' stop-opacity='0' />
+                    <stop offset='1' stop-color='#000' stop-opacity='.3' />
+                </linearGradient>
+                <radialGradient id='hl' cx='.42' cy='.26' r='.5'>
+                    <stop offset='0' stop-color='#fff' stop-opacity='.35' />
+                    <stop offset='1' stop-color='#fff' stop-opacity='0' />
+                </radialGradient>
+                <clipPath id='jc'>
+                    <use href='#jb' />
+                </clipPath>
+            </defs>
+        </svg>
+
+        <div id='flames'>
+            <svg viewBox='0 0 1280 240' preserveAspectRatio='none'>
+                <defs>
+                    <linearGradient id='fg1' x1='0' y1='1' x2='0' y2='0'>
+                        <stop offset='0' stop-color='#C8452B' stop-opacity='.75' />
+                        <stop offset='.55' stop-color='#C08A38' stop-opacity='.35' />
+                        <stop offset='1' stop-color='#E0B45C' stop-opacity='0' />
+                    </linearGradient>
+                    <linearGradient id='fg2' x1='0' y1='1' x2='0' y2='0'>
+                        <stop offset='0' stop-color='#E0B45C' stop-opacity='.7' />
+                        <stop offset='.6' stop-color='#C8452B' stop-opacity='.25' />
+                        <stop offset='1' stop-color='#F0E0BE' stop-opacity='0' />
+                    </linearGradient>
+                </defs>
+                <path
+                    d='M0 240 V190 Q110 130 220 178 Q330 218 450 155 Q560 95 680 165 Q800 225 930 150 Q1050 85 1170 165 Q1230 198 1280 175 V240 Z'
+                    fill='url(#fg1)' />
+                <path
+                    d='M0 240 V210 Q140 165 280 198 Q420 228 560 172 Q700 122 840 185 Q980 232 1120 175 Q1200 148 1280 192 V240 Z'
+                    fill='url(#fg2)' />
+            </svg>
+        </div>
+
+        <div id='topbar'>
+            <div id='logo-wrap'><img id='app-logo' alt='Egyptian Fantasy'></div>
+            <div class='brand'>
+                <div class='brand-t'>EGYPTIAN FANTASY</div>
+                <div class='brand-s'>Phoenix League 2026/27</div>
+            </div>
+            <div class='hstats' id='hstats'></div>
+        </div>
+
+        <div id='pages'>
+            <div class='page' id='page-team'>
+                <div id='chips'>
+                    <div class='chip'>
+                        <svg class='ci' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1'
+                            stroke-linecap='round' stroke-linejoin='round'>
+                            <path d='M12 18V7M7 12l5-5 5 5' />
+                            <path d='M5 20h14' />
+                        </svg>
+                        <div class='ct'>
+                            <div class='cn' data-i='bb'>Bench Boost</div>
+                            <div class='cr'>
+                                <div class='cs' data-i='p1'>Played in GW1</div>
+                                <button class='cp' data-msg='Bench Boost: all 15 players score this GW'
+                                    data-i='play'>Play</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class='chip'>
+                        <svg class='ci' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1'
+                            stroke-linecap='round' stroke-linejoin='round'>
+                            <path d='M3 18h18l-2-10-4.5 4L12 6l-2.5 6L5 8l-2 10z' />
+                        </svg>
+                        <div class='ct'>
+                            <div class='cn' data-i='tc'>Triple Captain</div>
+                            <div class='cr'>
+                                <div class='cs' data-i='p3'>Played in GW3</div>
+                                <button class='cp' id='tc-btn' data-i='play'>Play</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class='chip'>
+                        <svg class='ci' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1'
+                            stroke-linecap='round' stroke-linejoin='round'>
+                            <rect x='4' y='5' width='11' height='15' rx='2' />
+                            <path d='M15 8l4 1-2.5 11H15' />
+                            <path d='M9.5 10l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z' />
+                        </svg>
+                        <div class='ct'>
+                            <div class='cn' data-i='wc'>Wildcard</div>
+                            <div class='cr'>
+                                <div class='cs'>&nbsp;</div>
+                                <button class='cp' data-msg='Wildcard ready: unlimited free transfers'
+                                    data-i='play'>Play</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class='chip'>
+                        <svg class='ci' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.1'
+                            stroke-linecap='round' stroke-linejoin='round'>
+                            <polygon points='13 2 4 14 11 14 10 22 20 10 13 10 13 2' />
+                        </svg>
+                        <div class='ct'>
+                            <div class='cn' data-i='fh'>Free Hit</div>
+                            <div class='cr'>
+                                <div class='cs'>&nbsp;</div>
+                                <button class='cp' data-msg='Free Hit ready: 1-week squad overhaul'
+                                    data-i='play'>Play</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class='pw' id='pw-team'></div>
+                <button class='save' id='btn-save'>SAVE TEAM</button>
+            </div>
+
+            <div class='page' id='page-transfers'>
+                <div class='pw' id='pw-transfers'></div>
+            </div>
+
+            <div class='page' id='page-season'>
+                <div class='pg-head'>
+                    <div class='epl-tabs'>
+                        <button class='epl-tab on' data-tab='table' data-i='table'>Table</button>
+                        <button class='epl-tab' data-tab='scorers' data-i='scorers'>Top Scorers</button>
+                        <button class='epl-tab' data-tab='fixtures' data-i='fixtures'>Fixtures</button>
+                    </div>
+                    <div class='epl-gw'>
+                        <button id='gw-prev'>&lsaquo;</button>
+                        <span id='gw-label'>GW 10</span>
+                        <button id='gw-next'>&rsaquo;</button>
+                    </div>
+                </div>
+                <div class='pg-body' id='s-body'></div>
+            </div>
+
+            <div class='page' id='page-more'>
+                <div class='pg-body epl-more'>
+                    <div class='epl-card epl-profile'>
+                        <div class='epl-avatar' id='p-av'></div>
+                        <div class='epl-uname' id='p-name'></div>
+                        <div class='epl-tname' id='p-team'></div>
+                        <button class='epl-btn' id='p-edit' data-i='edit'>Edit Profile</button>
+                    </div>
+                    <div>
+                        <div class='epl-list' id='m-list'></div>
+                        <div class='epl-ver'><span data-i='ver'>Version</span> 1.0.0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id='panel'></div>
+        <div id='info'></div>
+        <div id='sheet'></div>
+        <div id='modal'></div>
+        <div class='epl-modal' id='epl-modal'>
+            <div class='epl-box'>
+                <h2 id='md-title'></h2>
+                <div id='md-body'></div>
+                <div class='epl-act' id='md-act'></div>
+            </div>
+        </div>
+        <div id='toast'></div>
+
+        <div id='nav'>
+            <div class='nv on' id='nav-team' data-page='team'>
+                <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'>
+                    <rect x='3' y='2' width='18' height='20' rx='2' />
+                    <line x1='3' y1='12' x2='21' y2='12' />
+                    <circle cx='12' cy='12' r='3' />
+                </svg>
+                <span data-i='fantasy'>Fantasy Team</span>
+            </div>
+            <div class='nv' id='nav-transfers' data-page='transfers'>
+                <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2'>
+                    <path d='M4 8h15l-4-4M20 16H5l4 4' />
+                </svg>
+                <span data-i='transfers'>Transfers</span>
+            </div>
+            <div class='nv' id='nav-season' data-page='season'>
+                <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'>
+                    <path d='M6 4h12v5a6 6 0 0 1-12 0V4zM6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3M12 15v4M8 21h8' />
+                </svg>
+                <span data-i='season'>Season</span>
+            </div>
+            <div class='nv' id='nav-more' data-page='more'>
+                <svg viewBox='0 0 24 24' fill='currentColor'>
+                    <circle cx='5' cy='12' r='2.2' />
+                    <circle cx='12' cy='12' r='2.2' />
+                    <circle cx='19' cy='12' r='2.2' />
+                </svg>
+                <span data-i='more'>More</span>
+            </div>
+        </div>
+
+        <div id='landing'>
+            <img id='lg-bg' alt=''>
+            <div class='lg-in'>
+                <img id='lg-logo' alt='Egyptian Fantasy'>
+                <div class='lg-t' id='lg-t'>EGYPTIAN FANTASY</div>
+                <div class='lg-s' id='lg-s'>Phoenix League 2026/27</div>
+                <div class='lg-form'>
+                    <input class='lg-f' id='lg-email' type='email' placeholder='Email' autocomplete='email'
+                        value='karim@phoenix.app'>
+                    <input class='lg-f' id='lg-pass' type='password' placeholder='Password'
+                        autocomplete='current-password' value='12345678'>
+                    <button class='lg-go' id='lg-go' type='button'>SIGN IN</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var $ = function (i) { return document.getElementById(i) };
+            var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)) };
+            var S = window.EPL = window.EPL || {};
+            var D = {
+                page: 'team', tab: 'table', gw: 12, sgw: 10, cur: 10, lang: 'en', dark: false, notif: true,
+                priv: { pub: true, board: true, act: false },
+                profile: { name: 'Karim_Hassan', team: 'Cairo Phoenix FC', email: 'karim@phoenix.app', av: '\uD83E\uDD85' },
+                order: ['team', 'transfers', 'season', 'more'],
+                team: [1, 3, 4, 5, 6, 8, 9, 10, 12, 13, 14, 2, 7, 11, 15],
+                captain: 13, budget: 7.0, free: 1, penalty: 0, sel: null, sort: 'pts', pop: null, panel: null, out: null, tc: null, tcpick: false
+            };
+            for (var kk in D) { if (S[kk] === undefined) S[kk] = D[kk]; }
+            var X = {
+                en: { fantasy: 'Fantasy Team', transfers: 'Transfers', season: 'Season', more: 'More', title: 'Egyptian League 2026/27', gw: 'GW', table: 'Table', scorers: 'Top Scorers', fixtures: 'Fixtures', club: 'Club', P: 'P', W: 'W', D: 'D', L: 'L', GF: 'GF', GA: 'GA', GD: 'GD', Pts: 'Pts', last5: 'Last 5', goals: 'Goals', assists: 'Assists', ft: 'FT', up: 'Upcoming', zg: 'Top three', zc: 'Continental', zr: 'Relegation', edit: 'Edit Profile', account: 'Account', notif: 'Notifications', lang: 'Language', dark: 'Dark Mode', privacy: 'Privacy', leagues: 'Leagues and Friends', help: 'Help and Support', about: 'About', logout: 'Log Out', ver: 'Version', save: 'Save changes', cancel: 'Cancel', close: 'Close', name: 'Username', team: 'Fantasy team name', email: 'Email', pass: 'New password', avatar: 'Avatar', lo: 'Are you sure you want to log out?', yes: 'Log out', join: 'Join league', code: 'League code', send: 'Send message', msg: 'Describe your issue', saved: 'Saved', pub: 'Public profile', board: 'Show me on leaderboards', act: 'Share activity with friends', ab: 'The Egyptian Premier League fantasy game. Build your squad, make transfers and climb the leagues.', mine: 'My leagues', fr: 'Friends', sent: 'Message sent', out: 'Logged out', faq: 'How are points scored? Goals, assists and clean sheets earn points.', bb: 'Bench Boost', tc: 'Triple Captain', wc: 'Wildcard', fh: 'Free Hit', play: 'Play', p1: 'Played in GW1', p3: 'Played in GW3' },
+                ar: { fantasy: 'فريق الفانتازي', transfers: 'الانتقالات', season: 'الموسم', more: 'المزيد', title: 'الدوري المصري 2026/27', gw: 'الجولة', table: 'الترتيب', scorers: 'الهدافون', fixtures: 'المباريات', club: 'النادي', P: 'لعب', W: 'فوز', D: 'تعادل', L: 'خسارة', GF: 'له', GA: 'عليه', GD: 'الفارق', Pts: 'نقاط', last5: 'آخر 5', goals: 'أهداف', assists: 'صناعة', ft: 'انتهت', up: 'قادمة', zg: 'المراكز الثلاثة الأولى', zc: 'التأهل القاري', zr: 'الهبوط', edit: 'تعديل الملف', account: 'الحساب', notif: 'الإشعارات', lang: 'اللغة', dark: 'الوضع الداكن', privacy: 'الخصوصية', leagues: 'الدوريات والأصدقاء', help: 'المساعدة والدعم', about: 'حول التطبيق', logout: 'تسجيل الخروج', ver: 'الإصدار', save: 'حفظ التغييرات', cancel: 'إلغاء', close: 'إغلاق', name: 'اسم المستخدم', team: 'اسم فريقك', email: 'البريد الإلكتروني', pass: 'كلمة مرور جديدة', avatar: 'الصورة الرمزية', lo: 'هل تريد تسجيل الخروج؟', yes: 'تسجيل الخروج', join: 'انضم للدوري', code: 'كود الدوري', send: 'إرسال', msg: 'اشرح مشكلتك', saved: 'تم الحفظ', pub: 'ملف عام', board: 'إظهاري في لوحات المتصدرين', act: 'مشاركة نشاطي مع الأصدقاء', ab: 'لعبة فانتازي الدوري المصري الممتاز. كوّن فريقك وأجرِ الانتقالات وتصدّر الدوريات.', mine: 'دورياتي', fr: 'الأصدقاء', sent: 'تم إرسال الرسالة', out: 'تم تسجيل الخروج', faq: 'كيف تُحسب النقاط؟ الأهداف والتمريرات الحاسمة والشباك النظيفة تمنح نقاطاً.', bb: 'بينش بوست', tc: 'كابتن ثلاثي', wc: 'وايلد كارد', fh: 'فري هيت', play: 'العب', p1: 'لُعب في الجولة 1', p3: 'لُعب في الجولة 3' }
+            };
+            function t(k) { return X[S.lang][k] !== undefined ? X[S.lang][k] : k }
+            function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, '&#39;') }
+            var C = [['Al Ahly', 'الأهلي', 9, '#D90F2B'], ['Zamalek', 'الزمالك', 8, '#8a8a8a'], ['Pyramids FC', 'بيراميدز', 8, '#3aa0ff'], ['Al Masry', 'المصري', 6, '#1a9e4a'], ['Ismaily', 'الإسماعيلي', 5, '#c79a00'], ['Smouha', 'سموحة', 5, '#2b6cb0'], ['Future FC', 'فيوتشر', 6, '#7b3fe4'], ['ENPPI', 'إنبي', 5, '#e07b00'], ['Ceramica Cleopatra', 'سيراميكا كليوباترا', 6, '#c0392b'], ['Al Ittihad', 'الاتحاد السكندري', 5, '#0a7d3a'], ['Tala\'ea El Gaish', 'طلائع الجيش', 4, '#556b2f'], ['Pharco', 'فاركو', 4, '#b8860b'], ['Haras El Hodoud', 'حرس الحدود', 4, '#2f4f4f'], ['National Bank', 'البنك الأهلي', 5, '#8b5a00'], ['Zed FC', 'زد', 4, '#00a3a3'], ['El Gouna', 'الجونة', 4, '#1e90ff'], ['Petrojet', 'بتروجت', 3, '#a0522d'], ['Arab Contractors', 'المقاولون العرب', 3, '#cc7000']];
+            var n = C.length, F = [];
+            function rnd(s) { s = Math.sin(s) * 10000; return s - Math.floor(s) }
+            function goals(a, b, seed) { var v = rnd(seed) + (C[a][2] - C[b][2]) * 0.04; return v < .25 ? 0 : v < .55 ? 1 : v < .8 ? 2 : v < .93 ? 3 : 4 }
+            (function () {
+                var tm = [], i, r, k, w, a, b; for (i = 0; i < n; i++)tm.push(i);
+                for (r = 0; r < n - 1; r++) { w = []; for (k = 0; k < n / 2; k++) { a = tm[k]; b = tm[n - 1 - k]; if (r % 2) { var z = a; a = b; b = z } w.push({ h: a, a: b }) } F.push(w); tm.splice(1, 0, tm.pop()) }
+                var L = F.map(function (w) { return w.map(function (m) { return { h: m.a, a: m.h } }) }); F = F.concat(L);
+                F.forEach(function (w, g) { w.forEach(function (m, k) { m.hg = goals(m.h, m.a, g * 97 + k * 13 + 1); m.ag = goals(m.a, m.h, g * 97 + k * 13 + 2) }) })
+            })();
+            function upd(x, f, a) { x.gf += f; x.ga += a; if (f > a) { x.w++; x.f.push('w') } else if (f == a) { x.d++; x.f.push('d') } else { x.l++; x.f.push('l') } }
+            function stand(gw) {
+                var R = C.map(function (c, i) { return { i: i, w: 0, d: 0, l: 0, gf: 0, ga: 0, f: [] } });
+                for (var g = 0; g < gw; g++)F[g].forEach(function (m) { upd(R[m.h], m.hg, m.ag); upd(R[m.a], m.ag, m.hg) });
+                R.forEach(function (x) { x.p = x.w + x.d + x.l; x.gd = x.gf - x.ga; x.pts = x.w * 3 + x.d });
+                R.sort(function (a, b) { return b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.i - b.i }); return R
+            }
+            var SC = [['Omar Fathy', 0, 9, 3, 9], ['Youssef Nabil', 1, 8, 2, 11], ['Mostafa Hany', 2, 8, 4, 7], ['Tarek Salem', 3, 7, 1, 10], ['Hossam Adel', 6, 6, 5, 9], ['Ali Mamdouh', 8, 6, 2, 19], ['Ziad Ramy', 4, 5, 3, 14], ['Karim Ezzat', 7, 5, 2, 8], ['Ahmed Ghazy', 9, 4, 4, 20], ['Nader Lotfy', 5, 4, 1, 17]];
+            function nm(i) { return S.lang == 'ar' ? C[i][1] : C[i][0] }
+            function crest(i) { return `<span class='epl-crest' style='background:${C[i][3]}'>${C[i][0].replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase()}</span>` }
+            function jerseyNum(c, num) { return `<svg width='40' height='40' viewBox='0 0 40 40'><path d='M12 4L3 10l4 7 4-3v22h18V14l4 3 4-7-9-6c-1 3-4 5-8 5s-7-2-8-5z' fill='${c}' stroke='rgba(255,255,255,.6)' stroke-width='1.5'/><text x='20' y='28' font-size='11' font-weight='800' text-anchor='middle' fill='#fff'>${num}</text></svg>` }
+            function gwE() { return Math.min(S.sgw, S.cur) }
+            function rTable() {
+                var R = stand(gwE()), h = `<div class='epl-row epl-hd'><span>#</span><span class='epl-club'>${t('club')}</span>` + ['P', 'W', 'D', 'L', 'GF', 'GA', 'GD', 'Pts'].map(function (k) { return `<span>${t(k)}</span>` }).join('') + `<span>${t('last5')}</span></div>`;
+                R.forEach(function (r, i) {
+                    var p = i + 1, z = p <= 3 ? 'z-g' : p <= 5 ? 'z-c' : p > n - 3 ? 'z-r' : '';
+                    h += `<div class='epl-row ${z}'><span><b class='epl-pos'>${p}</b></span><span class='epl-club'>${crest(r.i)}${nm(r.i)}</span><span>${r.p}</span><span>${r.w}</span><span>${r.d}</span><span>${r.l}</span><span>${r.gf}</span><span>${r.ga}</span><span>${r.gd > 0 ? '+' + r.gd : r.gd}</span><b class='epl-pts'>${r.pts}</b><span>${r.f.slice(-5).map(function (c) { return `<i class='epl-dot ${c}'></i>` }).join('')}</span></div>`
+                });
+                return h + `<div class='epl-leg'><span><i style='background:var(--amber)'></i>${t('zg')}</span><span><i style='background:var(--orange)'></i>${t('zc')}</span><span><i style='background:var(--crimson)'></i>${t('zr')}</span></div>`
+            }
+            function rScorers() {
+                var g = gwE(), a = SC.map(function (p) { return { n: p[0], c: p[1], g: Math.round(p[2] * g / 10), a: Math.round(p[3] * g / 10), no: p[4] } }).sort(function (x, y) { return y.g - x.g || y.a - x.a });
+                return `<div class='epl-g2'>` + a.map(function (p, i) { return `<div class='epl-card epl-sco'><span class='epl-rk'>${i + 1}</span>${jerseyNum(C[p.c][3], p.no)}<div class='epl-who'><b>${p.n}</b><small>${crest(p.c)}${nm(p.c)}</small></div><div class='epl-stat'><b>${p.g}</b><small>${t('goals')}</small></div><div class='epl-stat'><b>${p.a}</b><small>${t('assists')}</small></div></div>` }).join('') + `</div>`
+            }
+            function rFix() {
+                var g = S.sgw, done = g <= S.cur; return F[g - 1].map(function (m, k) {
+                    var d = new Date(2026, 8, 11 + 7 * (g - 1) + k % 3), ds; try { ds = d.toLocaleDateString(S.lang == 'ar' ? 'ar-EG' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) } catch (e) { ds = d.toDateString() }
+                    return `<div class='epl-card epl-fx'><span class='epl-dt'>${ds}</span><span class='epl-fh'>${nm(m.h)}${crest(m.h)}</span><b class='epl-sc'>${done ? m.hg + ' - ' + m.ag : 'vs'}</b><span class='epl-fa'>${crest(m.a)}${nm(m.a)}</span><em class='epl-st ${done ? 'ft' : 'up'}'>${done ? t('ft') : t('up')}</em></div>`
+                }).join('')
+            }
+            function rSeason() {
+                $('gw-label').textContent = t('gw') + ' ' + S.sgw; $$('.epl-tab').forEach(function (b) { b.className = 'epl-tab' + (b.getAttribute('data-tab') == S.tab ? ' on' : '') });
+                $('s-body').innerHTML = S.tab == 'table' ? rTable() : S.tab == 'scorers' ? rScorers() : rFix(); $('s-body').scrollTop = 0
+            }
+            var PL = [[1, 'El Shenawy', 'Al Ahly', 'GK', 5.0, 62, 6, 0, 0, 9, 7.1], [2, 'Gabaski', 'Zamalek', 'GK', 4.5, 48, 2, 0, 0, 6, 5.8], [3, 'Y. Ibrahim', 'Al Ahly', 'DEF', 5.5, 58, 5, 1, 2, 8, 6.9], [4, 'A. Fatouh', 'Zamalek', 'DEF', 5.0, 54, 6, 2, 3, 7, 6.5], [5, 'M. Hany', 'Al Ahly', 'DEF', 5.5, 51, 1, 0, 1, 7, 6.0], [6, 'R. Rabia', 'Al Ahly', 'DEF', 5.0, 49, 2, 1, 0, 6, 5.9], [7, 'M. Hamdy', 'Zamalek', 'DEF', 4.5, 33, 0, 0, 0, 4, 4.2], [8, 'E. Ashour', 'Al Ahly', 'MID', 8.0, 88, 9, 6, 8, 0, 8.4], [9, 'Afsha', 'Al Ahly', 'MID', 7.0, 70, 4, 4, 5, 0, 7.0], [10, 'M. Fathi', 'Pyramids', 'MID', 7.5, 76, 8, 5, 6, 0, 7.6], [11, 'Zizo', 'Zamalek', 'MID', 6.0, 52, 2, 3, 2, 0, 5.7], [12, 'Trezeguet', 'Al Ahly', 'ATT', 8.5, 92, 10, 9, 4, 0, 8.8], [13, 'W. Abou Ali', 'Al Ahly', 'ATT', 9.0, 97, 12, 11, 3, 0, 9.1], [14, 'I. Adel', 'Pyramids', 'ATT', 7.0, 68, 3, 7, 1, 0, 6.6], [15, 'O. Faisal', 'Pyramids', 'MID', 5.0, 30, 0, 2, 0, 0, 4.0], [16, 'M. Awad', 'Al Masry', 'GK', 4.5, 44, 3, 0, 0, 5, 5.4], [17, 'A. Gad', 'Pyramids', 'GK', 5.0, 55, 5, 0, 0, 8, 6.4], [18, 'M. Shokry', 'Pyramids', 'DEF', 5.5, 57, 6, 1, 2, 8, 6.8], [19, 'H. Abdel Ghani', 'Ceramica', 'DEF', 4.5, 40, 2, 0, 1, 5, 5.0], [20, 'A. Gaber', 'Zamalek', 'DEF', 5.0, 50, 4, 1, 1, 6, 6.1], [21, 'M. Abdelmonem', 'Al Ahly', 'DEF', 6.0, 62, 7, 2, 1, 8, 7.0], [22, 'M. Shalaby', 'Pyramids', 'MID', 6.5, 60, 5, 3, 4, 0, 6.5], [23, 'A. Hegazi', 'Al Masry', 'MID', 5.5, 44, 1, 2, 3, 0, 5.2], [24, 'S. Gaber', 'Zamalek', 'MID', 7.0, 66, 6, 4, 3, 0, 6.8], [25, 'M. Kahraba', 'Ittihad', 'MID', 6.0, 55, 3, 3, 3, 0, 6.0], [26, 'A. Magdy', 'Ceramica', 'ATT', 6.5, 58, 4, 6, 1, 0, 6.2], [27, 'M. Taher', 'Pyramids', 'ATT', 7.5, 74, 8, 8, 2, 0, 7.4], [28, 'S. Mohsen', 'Zamalek', 'ATT', 6.0, 52, 2, 5, 2, 0, 5.6], [29, 'A. Gomaa', 'Al Masry', 'ATT', 5.5, 46, 3, 4, 1, 0, 5.3]];
+            var P = {}; PL.forEach(function (r) { P[r[0]] = { id: r[0], name: r[1], club: r[2], pos: r[3], price: r[4], pts: r[5], last: r[6], g: r[7], a: r[8], cs: r[9], form: r[10], n: (r[0] * 7) % 29 + 1 } });
+            var ROWX = { 1: [.5], 2: [.36, .64], 3: [.19, .5, .81], 4: [.13, .377, .623, .87], 5: [.066, .283, .5, .717, .934] };
+            var LAY = [['GK', 0], ['DEF', 0], ['DEF', 1], ['DEF', 2], ['DEF', 3], ['MID', 0], ['MID', 1], ['MID', 2], ['ATT', 0], ['ATT', 1], ['ATT', 2]];
+            var ROW = { GK: 0, DEF: 1, MID: 2, ATT: 3 };
+            var TEAM_Y = { GK: 201, DEF: 345, MID: 488, ATT: 632 };
+            var TR_ROWS = [[186, [0, 11]], [373, [1, 2, 3, 4, 12]], [561, [5, 6, 7, 13, 14]], [748, [8, 9, 10]]];
+            var PTOP = 168, PBOT_TEAM = 776, PBOT_TR = 936;
+            function edge(y, B) { return 34 - 32 * (y - PTOP) / (B - PTOP) }
+            function PX(tx, y, B) { var l = edge(y, B); return l + tx * (600 - 2 * l) }
+            function pt(tx, y, B) { return PX(tx, y, B).toFixed(1) + ',' + y.toFixed(1) }
+            function fmt(v) { return '£' + (Math.round(v * 10) / 10).toFixed(1) + 'm' }
+            var KIT = { 'Al Ahly': ['#D90F2B', '#FFFFFF', ''], 'Zamalek': ['#FFFFFF', '#D90F2B', '#D90F2B'], 'Pyramids': ['#1F5FBF', '#FFFFFF', ''], 'Al Masry': ['#128A43', '#FFFFFF', ''], 'Ismaily': ['#F2C200', '#1F4FA8', ''] };
+            var ALT = [['#7A1F3D', '#F2C200', ''], ['#FFFFFF', '#111111', '#111111'], ['#F26A1B', '#FFFFFF', ''], ['#5BB8E8', '#0B2A5B', '#FFFFFF']];
+            function kit(p) {
+                if (p.pos == 'GK') return p.id % 2 ? ['#1D1D22', '#E0B45C', ''] : ['#2A6FDB', '#FFFFFF', ''];
+                var k = KIT[p.club] || KIT[p.club.replace(' FC', '')]; if (k) return k; var h = 0; for (var i = 0; i < p.club.length; i++)h += p.club.charCodeAt(i); return ALT[h % ALT.length]
+            }
+            function jersey(p, cls) {
+                var k = kit(p), st = k[2] ? `<path d='M36 33V92M50 38V94M64 33V92' stroke='${k[2]}' stroke-width='6' fill='none'/>` : '';
+                var nc = (k[0] == '#FFFFFF' || k[0] == '#F2C200') ? '#111' : '#fff';
+                return `<svg class='${cls || 'jsy'}' viewBox='7 26 86 72'><use href='#jb' fill='${k[0]}'/>${st}<use href='#jb' fill='url(#sh)'/><use href='#jb' fill='url(#bt)'/><use href='#jb' fill='url(#hl)'/><path d='M30 40Q36 62 29 88M70 40Q64 62 71 88M42 60Q40 76 43 91M58 60Q60 76 57 91' stroke='rgba(0,0,0,.17)' stroke-width='1.6' fill='none' stroke-linecap='round'/><path d='M34 52Q50 58 66 52' stroke='rgba(255,255,255,.22)' stroke-width='1.4' fill='none'/><path d='M10 58L22 63M90 58L78 63' stroke='${k[1]}' stroke-width='5' fill='none'/><path d='M22 63L28 54M78 63L72 54' stroke='rgba(0,0,0,.28)' stroke-width='2' fill='none'/><path d='M38 29Q50 45 62 29' fill='none' stroke='${k[1]}' stroke-width='4'/><path d='M38 31Q50 47 62 31' fill='none' stroke='rgba(0,0,0,.25)' stroke-width='1.5'/><circle cx='50' cy='60' r='13' fill='${k[0]}'/><text x='50.8' y='67.8' text-anchor='middle' font-size='19' font-weight='900' font-family='Arial Black,Arial' fill='rgba(0,0,0,.35)'>${p.n}</text><text x='50' y='67' text-anchor='middle' font-size='19' font-weight='900' font-family='Arial Black,Arial' fill='${nc}'>${p.n}</text><g clip-path='url(#jc)'><rect class='shine' x='-30' y='20' width='20' height='90' fill='#fff' opacity='.38'/></g><use href='#jb' fill='none' stroke='rgba(0,0,0,.38)' stroke-width='1.2'/></svg>`
+            }
+            function total() { var s = 0; for (var i = 0; i < 11; i++)s += P[S.team[i]].last; s += P[S.captain].last; return s - S.penalty }
+            function pitchSvg(B, strip) {
+                PTOP = B > 800 ? 112 : 168; var dk = S.dark !== false, H = B - PTOP, i; var e0 = edge(PTOP, B), e1 = edge(B, B), r = 20; var pd = 'M' + (e0 + r).toFixed(1) + ' ' + PTOP + 'H' + (600 - e0 - r).toFixed(1) + 'Q' + (600 - e0).toFixed(1) + ' ' + PTOP + ' ' + (600 - e0).toFixed(1) + ' ' + (PTOP + r) + 'L' + (600 - e1).toFixed(1) + ' ' + B + 'H' + e1.toFixed(1) + 'L' + e0.toFixed(1) + ' ' + (PTOP + r) + 'Q' + e0.toFixed(1) + ' ' + PTOP + ' ' + (e0 + r).toFixed(1) + ' ' + PTOP + 'Z'; var ed = dk ? 'rgba(224,180,92,.62)' : 'rgba(192,138,56,.68)';
+                var g1 = dk ? '#0F6B38' : '#05B45A', g2 = dk ? '#0C5C30' : '#02A64F', ln = dk ? 'rgba(240,224,190,.75)' : 'rgba(255,255,255,.82)';
+                var h = `<svg class='pitch' viewBox='0 0 600 1000'><defs><clipPath id='pfc${B}'><path d='${pd}'/></clipPath></defs><g clip-path='url(#pfc${B})'><polygon points='${pt(0, PTOP, B)} ${pt(1, PTOP, B)} ${pt(1, B, B)} ${pt(0, B, B)}' fill='${g1}'/>`;
+                for (i = 1; i < 10; i += 2) { var y1 = PTOP + H * i / 10, y2 = PTOP + H * (i + 1) / 10; h += `<polygon points='${pt(0, y1, B)} ${pt(1, y1, B)} ${pt(1, y2, B)} ${pt(0, y2, B)}' fill='${g2}'/>` }
+                var gl = PTOP + 34, bl = B - 34, mid = (PTOP + H * .5).toFixed(1); var pbF = gl + H * .157, sixF = gl + H * .052, spotF = gl + H * .105; var pbN = bl - H * .157, sixN = bl - H * .052, spotN = bl - H * .105; h += `<g fill='none' stroke='${ln}' stroke-width='2'><polyline points='${pt(.23, gl, B)} ${pt(.215, pbF, B)} ${pt(.785, pbF, B)} ${pt(.77, gl, B)}'/><polyline points='${pt(.365, gl, B)} ${pt(.36, sixF, B)} ${pt(.64, sixF, B)} ${pt(.635, gl, B)}'/><path d='M${pt(.39, pbF, B)} Q300,${(pbF + H * .072).toFixed(1)} ${pt(.61, pbF, B)}'/><polyline points='${pt(.23, bl, B)} ${pt(.215, pbN, B)} ${pt(.785, pbN, B)} ${pt(.77, bl, B)}'/><polyline points='${pt(.365, bl, B)} ${pt(.36, sixN, B)} ${pt(.64, sixN, B)} ${pt(.635, bl, B)}'/><path d='M${pt(.39, pbN, B)} Q300,${(pbN - H * .072).toFixed(1)} ${pt(.61, pbN, B)}'/><line x1='${PX(.018, mid, B).toFixed(1)}' y1='${mid}' x2='${PX(.982, mid, B).toFixed(1)}' y2='${mid}'/><ellipse cx='300' cy='${mid}' rx='74' ry='58'/></g><circle cx='300' cy='${spotF}' r='3' fill='${ln}'/><circle cx='300' cy='${spotN}' r='3' fill='${ln}'/><circle cx='300' cy='${mid}' r='3' fill='${ln}'/>`; h += `<g stroke='rgba(255,255,255,.55)' stroke-width='1'>`; for (i = 0; i <= 16; i++)h += `<line x1='${226 + i * 9.25}' y1='${PTOP + 4}' x2='${226 + i * 9.25}' y2='${gl}'/>`; for (i = 0; i < 4; i++)h += `<line x1='226' y1='${PTOP + 4 + i * 8}' x2='374' y2='${PTOP + 4 + i * 8}'/>`;
+                h += `</g><path d='M226 ${gl}V${PTOP + 4}H374V${gl}' fill='none' stroke='#fff' stroke-width='3.5'/>`;
+                h += '</g>'; h += `<path d='${pd}' fill='none' stroke='${ed}' stroke-width='1.6'/>`;[[62, 'EGYPTIAN'], [428, 'FANTASY']].forEach(function (a) { h += `<rect x='${a[0]}' y='${PTOP + 6}' width='110' height='24' rx='3' fill='${dk ? '#0B0B0C' : '#fff'}'/><text x='${a[0] + 55}' y='${PTOP + 22}' text-anchor='middle' font-size='12' font-weight='800' letter-spacing='1' font-family='Montserrat,Arial' fill='${dk ? '#E0B45C' : '#37003C'}'>${a[1]}</text>` });
+                if (strip) { h += `<rect x='0' y='776' width='600' height='176' rx='12' fill='${dk ? 'rgba(8,8,9,.82)' : 'rgba(190,240,212,.82)'}' stroke='${dk ? '#E0B45C' : '#5CC890'}' stroke-width='1.5'/>` }
+                h += '</svg>'; return h
+            }
+            function playerHtml(slot, mode, anim, x, y, sc, d) {
+                var p = P[S.team[slot]], isC = S.captain == p.id && slot < 11, c = isC ? `<div class='cap'>C</div>` : '';
+                var isTC = !!S.tc && S.tc == p.id && slot < 11, tcb = isTC ? `<div class='cap tcb'>3×</div>` : '';
+                var isSel = (mode == 'tr' && S.sel === slot) || (mode == 'team' && S.panel === slot);
+                var top = mode == 'tr' ? `<div class='tx' data-slot='${slot}'><svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4 8h15l-4-4M20 16H5l4 4'/></svg></div>` : '';
+                var badge = mode == 'tr' ? fmt(p.price) : (isTC ? p.last * 3 : (isC ? p.last * 2 : p.last));
+                var cls = 'pl' + (mode == 'tr' ? ' tr' : '') + ((anim || S.pop === slot) ? ' in' : '') + (isSel ? ' sel' : '') + ((S.tcpick && mode != 'tr' && slot < 11) ? ' pick' : '');
+                return `<div class='${cls}' style='left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--s:${sc.toFixed(3)};--k:0.86;--d:${d}s'><div class='pi' data-slot='${slot}'>${top}${c}${tcb}<div class='pos'>${p.pos}</div>${jersey(p, 'fig')}<div class='plate'><div class='nm'>${p.name}</div><div class='bd'>${badge}</div></div></div></div>`
+            }
+            function fill(id, mode, anim) {
+                var h, B;
+                if (mode == 'tr') {
+                    B = PBOT_TR; h = pitchSvg(B, false); var d = 0;
+                    TR_ROWS.forEach(function (r) { var y = r[0], n = r[1].length; r[1].forEach(function (s, i) { h += playerHtml(s, mode, anim, PX(ROWX[n][i], y, B), y, 1, .15 + (d++) * .05) }) })
+                }
+                else {
+                    B = PBOT_TEAM; h = pitchSvg(B, true); var cnt = { GK: 1, DEF: 4, MID: 3, ATT: 3 };
+                    LAY.forEach(function (l, i) { var pos = l[0], k = l[1], y = TEAM_Y[pos]; h += playerHtml(i, mode, anim, PX(ROWX[cnt[pos]][k], y, B), y, 1, ROW[pos] * .2 + k * .06) });
+                    [11, 12, 13, 14].forEach(function (s, i) { h += playerHtml(s, mode, anim, 600 * (.125 + i * .25), 782, 1, .8 + i * .06) })
+                }
+                $('pw-' + id).innerHTML = h;
+                $$('#page-' + id + ' .pi').forEach(function (el) { el.onclick = function (e) { var s = +el.getAttribute('data-slot'); if (S.tcpick && mode != 'tr') { pickTC(s) } else if (mode == 'tr') { selTr(s) } else { openPanel(s) } } });
+                S.pop = null
+            }
+            function statsTeam() { $('hstats').innerHTML = `<div class='pill'>${total()} PTS</div><div class='pill pill2'>${t('gw')} ${S.gw}</div>` }
+            function statsTr() { $('hstats').innerHTML = `<div class='pill'>Budget ${fmt(S.budget)}</div><div class='pill pill2'>Free transfers: ${S.free}</div>` }
+            function renderTeam(anim) { fill('team', 'team', anim); if (S.page == 'team') statsTeam() }
+            function renderTr(anim) { fill('transfers', 'tr', anim); if (S.page == 'transfers') statsTr() }
+            function openPanel(slot) {
+                S.panel = slot; var p = P[S.team[slot]], isC = S.captain == p.id, canC = slot < 11 && !isC;
+                $('panel').innerHTML = `<button class='x' id='pc'>&times;</button>${jersey(p)}<h2>${p.name}</h2><div class='meta'>${p.club} &bull; ${p.pos} &bull; ${fmt(p.price)}</div><div class='grid'><div class='st'><b>${p.pts}</b><span>Total Points</span></div><div class='st'><b>${p.last}</b><span>Last GW</span></div><div class='st'><b>${p.g}</b><span>Goals</span></div><div class='st'><b>${p.a}</b><span>Assists</span></div><div class='st'><b>${p.cs}</b><span>Clean Sheets</span></div><div class='st'><b>${p.form}</b><span>Form</span></div></div><button class='btn ${canC ? '' : 'dis'}' id='pcap'>${isC ? 'CURRENT CAPTAIN' : slot < 11 ? 'MAKE CAPTAIN' : 'STARTERS ONLY'}</button>`;
+                $('panel').classList.add('open'); renderTeam(false);
+                $('pc').onclick = function () { $('panel').classList.remove('open'); S.panel = null; renderTeam(false) };
+                $('pcap').onclick = function () { S.captain = p.id; toast(p.name + ' is your captain'); renderTeam(false); renderTr(false); openPanel(slot) }
+            }
+            function selTr(slot) {
+                S.sel = slot; var p = P[S.team[slot]]; renderTr(false);
+                $('info').innerHTML = `${jersey(p)}<div class='t'><b>${p.name}</b>${p.pos} &bull; ${p.club} &bull; ${fmt(p.price)}</div><button class='btn' id='tout'>TRANSFER OUT</button>`;
+                $('info').classList.add('show'); $('tout').onclick = function () { openSheet(slot) }
+            }
+            function openSheet(slot) {
+                S.out = slot; var o = P[S.team[slot]];
+                var c = Object.keys(P).map(function (k) { return P[k] }).filter(function (p) { return p.pos == o.pos && S.team.indexOf(p.id) < 0 });
+                c.sort(function (a, b) { return S.sort == 'price' ? b.price - a.price : b.pts - a.pts });
+                var h = `<h2>Replace ${o.name}</h2><div class='flt'><div class='chip lock'>Position: ${o.pos}</div><div class='chip ${S.sort == 'price' ? 'on' : ''}' data-s='price'>Sort by Price</div><div class='chip ${S.sort == 'pts' ? 'on' : ''}' data-s='pts'>Sort by Points</div><div class='chip' id='sx' style='margin-left:auto'>Close</div></div><div id='list'>`;
+                c.forEach(function (p) { var ok = S.budget + o.price - p.price >= -0.001; h += `<div class='row'>${jersey(p)}<div class='n'>${p.name}<span>${p.club}</span></div><div class='v'>${fmt(p.price)}</div><div class='v'>${p.pts} pts</div><button class='btn ${ok ? '' : 'dis'}' data-in='${p.id}'>${ok ? 'SELECT' : 'TOO COSTLY'}</button></div>` });
+                $('sheet').innerHTML = h + '</div>'; $('sheet').classList.add('open');
+                $('sx').onclick = function () { $('sheet').classList.remove('open') };
+                $$('#sheet [data-s]').forEach(function (e) { e.onclick = function () { S.sort = e.getAttribute('data-s'); openSheet(slot) } });
+                $$('#sheet [data-in]').forEach(function (e) { e.onclick = function () { confirmTr(+e.getAttribute('data-in')) } })
+            }
+            function confirmTr(inId) {
+                var o = P[S.team[S.out]], nn = P[inId], diff = nn.price - o.price, rem = S.budget - diff;
+                var pen = S.free < 1 ? '<p>No free transfers left: <b>-4 pts</b></p>' : '';
+                $('modal').innerHTML = `<div class='mc'><h2>CONFIRM TRANSFER</h2><div class='sw'><div>${jersey(o)}<b>${o.name}</b><small>OUT &bull; ${fmt(o.price)}</small></div><div class='ar'>&rarr;</div><div>${jersey(nn)}<b>${nn.name}</b><small>IN &bull; ${fmt(nn.price)}</small></div></div><p>Price difference: <b>${diff >= 0 ? '+' : '-'}${fmt(Math.abs(diff))}</b></p><p>Remaining budget: <b>${fmt(rem)}</b></p>${pen}<div class='bn'><button class='btn alt' id='mc'>CANCEL</button><button class='btn' id='mok'>CONFIRM</button></div></div>`;
+                $('modal').classList.add('show'); $('mc').onclick = function () { $('modal').classList.remove('show') };
+                $('mok').onclick = function () { doTr(inId) }
+            }
+            function doTr(inId) {
+                var slot = S.out, o = P[S.team[slot]], nn = P[inId];
+                S.budget = Math.round((S.budget + o.price - nn.price) * 10) / 10;
+                if (S.free < 1) { S.penalty += 4 } else { S.free -= 1 }
+                if (S.captain == o.id) S.captain = nn.id;
+                S.team[slot] = inId; S.pop = slot;
+                $('modal').classList.remove('show'); $('sheet').classList.remove('open'); $('info').classList.remove('show'); S.sel = null;
+                renderTr(false); renderTeam(false); toast(nn.name + ' signed'); S.pop = null
+            }
+            var SET = [['account', '\uD83D\uDC64', 'a'], ['notif', '\uD83D\uDD14', 't'], ['lang', '\uD83C\uDF10', 'l'], ['dark', '\uD83C\uDF19', 't'], ['privacy', '\uD83D\uDD12', 'a'], ['leagues', '\uD83C\uDFC6', 'a'], ['help', '\uD83D\uDCAC', 'a'], ['about', '\u2139\uFE0F', 'a'], ['logout', '\uD83D\uDEAA', 'o']];
+            function rList() {
+                $('m-list').innerHTML = SET.map(function (s) {
+                    var k = s[0], r = S.lang == 'ar' ? '\u2039' : '\u203A';
+                    if (s[2] == 't') r = `<i class='epl-sw ${(k == 'notif' ? S.notif : S.dark) ? 'on' : ''}'></i>`; if (s[2] == 'l') r = `<b class='epl-lg'>${S.lang == 'ar' ? 'العربية' : 'English'}</b>`;
+                    return `<div class='epl-set ${k == 'logout' ? 'danger' : ''}' data-k='${k}'><span class='epl-ico'>${s[1]}</span><span class='epl-lbl'>${t(k)}</span>${r}</div>`
+                }).join('')
+            }
+            function rProf() { var p = S.profile; $('p-av').textContent = p.av; $('p-name').textContent = p.name; $('p-team').textContent = p.team }
+            function i18n() { $$('[data-i]').forEach(function (e) { e.textContent = t(e.getAttribute('data-i')) }) }
+            function toast(m) { var e = $('toast'); e.textContent = m; e.className = 'show'; setTimeout(function () { e.className = '' }, 1800) }
+            function closeAll() { $('panel').classList.remove('open'); $('sheet').classList.remove('open'); $('modal').classList.remove('show'); $('info').classList.remove('show'); $('epl-modal').className = 'epl-modal'; S.sel = null; S.panel = null }
+            var SHOW = { team: function () { renderTeam(false) }, transfers: function () { renderTr(false) }, season: function () { rSeason() }, more: function () { rList(); rProf() } };
+            function go(p) {
+                var i = S.order.indexOf(p); if (i < 0) return false; S.page = p;
+                S.order.forEach(function (k, j) { var e = $('page-' + k); if (e) e.style.transform = 'translateX(' + ((j - i) * 100) + '%)'; var nv = $('nav-' + k); if (nv) nv.className = 'nv' + (j == i ? ' on' : '') });
+                closeAll(); if (p != 'team' && p != 'transfers') $('hstats').innerHTML = ''; if (SHOW[p]) SHOW[p](); return true
+            }
+            function setLang(l) {
+                S.lang = l; $('epl-root').setAttribute('dir', l == 'ar' ? 'rtl' : 'ltr'); i18n(); rSeason(); rList(); rProf();
+                if (S.page == 'team') { renderTeam(false) } else if (S.page == 'transfers') { renderTr(false) } tcChip()
+            }
+            function setDark(v) { S.dark = v; $('epl-root').className = v ? '' : 'light'; renderTeam(false); renderTr(false) }
+            function closeM() { $('epl-modal').className = 'epl-modal' }
+            function sw(on, k) { return `<i class='epl-sw ${on ? 'on' : ''}' data-pv='${k}'></i>` }
+            function openM(k) {
+                var p = S.profile, b = '', ok = null, ot = t('save'), title = t(k), ct = t('cancel'), pv = S.priv;
+                if (k == 'edit') {
+                    title = t('edit'); b = `<label>${t('name')}</label><input id='f-name' value='${esc(p.name)}'><label>${t('team')}</label><input id='f-team' value='${esc(p.team)}'><label>${t('avatar')}</label><div class='epl-avs'>` + ['\uD83E\uDD85', '\uD83D\uDD25', '\u26BD', '\uD83D\uDC51', '\uD83C\uDFC6'].map(function (a) { return `<span class='epl-av ${a == p.av ? 'on' : ''}'>${a}</span>` }).join('') + `</div>`;
+                    ok = function () { p.name = $('f-name').value || p.name; p.team = $('f-team').value || p.team; var a = document.querySelector('.epl-av.on'); if (a) p.av = a.textContent; rProf(); closeM(); toast(t('saved')) }
+                }
+                else if (k == 'account') { b = `<label>${t('email')}</label><input id='f-mail' value='${esc(p.email)}'><label>${t('pass')}</label><input id='f-pass' type='password' placeholder='********'>`; ok = function () { p.email = $('f-mail').value || p.email; closeM(); toast(t('saved')) } }
+                else if (k == 'privacy') { b = [['pub', 'pub'], ['board', 'board'], ['act', 'act']].map(function (x) { return `<div class='epl-li'><span>${t(x[0])}</span>${sw(pv[x[1]], x[1])}</div>` }).join(''); ok = function () { closeM(); toast(t('saved')) } }
+                else if (k == 'leagues') { b = `<label>${t('mine')}</label><div class='epl-li'><span>Phoenix Legends</span><small>12</small></div><div class='epl-li'><span>Office Rivals</span><small>8</small></div><div class='epl-li'><span>Global League</span><small>25,430</small></div><label>${t('fr')}</label><div class='epl-li'><span>Mina_Said</span><small>612 pts</small></div><div class='epl-li'><span>Nour_Hamdy</span><small>587 pts</small></div><label>${t('code')}</label><input id='f-code' placeholder='EPL-0000'>`; ot = t('join'); ok = function () { closeM(); toast($('f-code').value ? t('saved') : t('close')) } }
+                else if (k == 'help') { b = `<div class='epl-li'><span>${t('faq')}</span></div><label>${t('msg')}</label><textarea id='f-msg' rows='4'></textarea>`; ot = t('send'); ok = function () { closeM(); toast(t('sent')) } }
+                else if (k == 'about') { b = `<div class='epl-li'><span>Egyptian Premier League Fantasy</span><small>v1.0.0</small></div><p style='line-height:1.6'>${t('ab')}</p>`; ct = t('close') }
+                else if (k == 'logout') { b = `<p style='font-size:16px'>${t('lo')}</p>`; ot = t('yes'); ok = function () { closeM(); toast(t('out')) } }
+                $('md-title').textContent = title; $('md-body').innerHTML = b;
+                $('md-act').innerHTML = `<button class='epl-btn alt' id='b-x'>${ct}</button>` + (ok ? `<button class='epl-btn ${k == 'logout' ? 'red' : ''}' id='b-ok'>${ot}</button>` : '');
+                $('b-x').onclick = closeM; if (ok) $('b-ok').onclick = ok; $('epl-modal').className = 'epl-modal show'
+            }
+            $('md-body').addEventListener('click', function (e) {
+                var c = e.target; if (c.className.indexOf('epl-av') == 0) { $$('.epl-av').forEach(function (a) { a.className = 'epl-av' }); c.className = 'epl-av on' }
+                if (c.getAttribute('data-pv')) { var k = c.getAttribute('data-pv'); S.priv[k] = !S.priv[k]; c.className = 'epl-sw' + (S.priv[k] ? ' on' : '') }
+            });
+            $('m-list').addEventListener('click', function (e) {
+                var r = e.target; while (r && r.getAttribute && !r.getAttribute('data-k')) r = r.parentNode; if (!r || !r.getAttribute) return; var k = r.getAttribute('data-k');
+                if (k == 'notif') { S.notif = !S.notif; rList() } else if (k == 'dark') { setDark(!S.dark); rList() } else if (k == 'lang') { setLang(S.lang == 'en' ? 'ar' : 'en') } else { openM(k) }
+            });
+            $('p-edit').onclick = function () { openM('edit') };
+            $$('.epl-tab').forEach(function (b) { b.onclick = function () { S.tab = b.getAttribute('data-tab'); rSeason() } });
+            $('gw-prev').onclick = function () { if (S.sgw > 1) { S.sgw--; rSeason() } };
+            $('gw-next').onclick = function () { if (S.sgw < 34) { S.sgw++; rSeason() } };
+            $$('.nv').forEach(function (e) { e.onclick = function () { go(e.getAttribute('data-page')) } });
+            $('btn-save').onclick = function () { toast('Team saved') };
+            $$('#chips .cp').forEach(function (b) { b.onclick = function () { toast(b.getAttribute('data-msg') || 'Ready') } });
+            function pickTC(s) { var p = P[S.team[s]]; S.tc = p.id; S.tcpick = false; toast(p.name + ' is your triple captain'); renderTeam(false); tcChip() }
+            function tcChip() { var b = $('tc-btn'); if (!b) return; if (S.tc) { b.className = 'cp used'; b.textContent = '3×'; b.removeAttribute('data-i') } else { b.className = 'cp'; b.setAttribute('data-i', 'play'); b.textContent = t('play') } }
+            $('tc-btn').onclick = function () { if (S.tcpick) { S.tcpick = false; renderTeam(false); toast('Triple Captain pick cancelled') } else { S.tc = null; S.tcpick = true; S.panel = null; renderTeam(false); toast('Tap a player for Triple Captain'); tcChip() } };
+            tcChip();
+
+            // 1. ربط الصور
+            $('app-logo').src = 'logo.webp';
+            $('lg-logo').src = 'logo.webp';
+            if ($('lg-bg')) $('lg-bg').src = 'background.jpg';
+
+            // 2. تشغيل الملعب والصفحة الرئيسية
+            go('team');
+
+            // 3. برمجة زرار SIGN IN عشان يفتح البرنامج
+            $('lg-go').onclick = function () {
+                var em = $('lg-email').value.trim();
+                var pw = $('lg-pass').value.trim();
+                $('lg-email').classList.toggle('bad', !em);
+                $('lg-pass').classList.toggle('bad', !pw);
+                if (!em || !pw) return;
+                $('landing').classList.add('out');
+                setTimeout(function () { $('landing').style.display = 'none'; }, 520);
+            };
+        })();
+    </script>
+</body>
+
+</html>
