@@ -1,10 +1,13 @@
-import streamlit as st
+import os
 import pandas as pd
+import streamlit as st
 
 # 1. Page configuration
 st.set_page_config(page_title="FEPL 4-3-3 Squads & Pricing Viewer", layout="wide")
 
-CSV_FILE = "FEPL_Players_Initial_Pricing.csv"
+# Resolve path relative to this script's folder (works both locally and on Streamlit Cloud)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CSV_FILE = os.path.join(BASE_DIR, 'FEPL_Players_Initial_Pricing.csv')
 
 @st.cache_data
 def load_data():
